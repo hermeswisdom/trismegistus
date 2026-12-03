@@ -1,5 +1,15 @@
 export const SOUNDCLOUD_TRACKS = [
   {
+    id: "the-sinless-one",
+    title: "The Sinless One",
+    soundId: "",
+    slug: "the-sinless-one",
+    image: "/images/tracks/the-sinless-one.jpg",
+    permalink: "",
+    recorded: "December 2026",
+    downloadKey: "masters/the-sinless-one.mp3",
+  },
+  {
     id: "three-masks-one-face",
     title: "Three Masks, One Face",
     soundId: "2440571706",

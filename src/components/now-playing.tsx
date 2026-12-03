@@ -15,6 +15,7 @@ import {
   type TapTargetCandidate,
 } from "@/lib/playback";
 import { TRACKS, getMeaning, getTrack } from "@/lib/rooms";
+import { canUseSoundCloud } from "@/lib/streams";
 import { useHearts } from "@/lib/hearts";
 import { useBowlPlayer } from "@/lib/bowl-player";
 import { useAutoMix } from "@/lib/automix/store";
@@ -394,14 +395,16 @@ export function NowPlaying() {
         </button>
       </div>
       <div className="relative mx-auto h-5 max-w-6xl overflow-hidden px-3 sm:px-8">
-        <a
-          href={current.permalink}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-1 hidden text-xs tracking-[0.18em] text-subtle uppercase hover:text-muted sm:inline-block"
-        >
-          SoundCloud
-        </a>
+        {canUseSoundCloud(current) && current.permalink ? (
+          <a
+            href={current.permalink}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-1 hidden text-xs tracking-[0.18em] text-subtle uppercase hover:text-muted sm:inline-block"
+          >
+            SoundCloud
+          </a>
+        ) : null}
       </div>
     </div>
     </>

@@ -106,6 +106,7 @@ export const STREAM_SLUGS: readonly string[] = [
   "the-last-one",
   "the-mushroom-alchemist",
   "the-shadow-learned-my-name",
+  "the-sinless-one",
   "the-sleepers-waking",
   "the-worst-kind-of-heartache",
   "three-masks-one-face",
