@@ -234,7 +234,11 @@ describe("JSON-LD", () => {
       assert.equal(rec!.url, url);
       assert.equal(rec!.image, `https://atmanmusic.app${track.image}`);
       assert.deepEqual(rec!.byArtist, { "@type": "MusicGroup", "@id": ARTIST_ID, name: "Atman Music" });
-      assert.equal(rec!.sameAs, track.permalink);
+      if (track.permalink) {
+        assert.equal(rec!.sameAs, track.permalink);
+      } else {
+        assert.equal("sameAs" in rec!, false, track.slug);
+      }
       assert.equal(rec!.dateCreated, recordedIsoMonth(track.recorded));
       assert.equal("duration" in rec!, false, "no duration in the catalogue, so none in JSON-LD");
       if (trackIsForSale(track)) {
