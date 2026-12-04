@@ -2,10 +2,10 @@ export const SOUNDCLOUD_TRACKS = [
   {
     id: "the-sinless-one",
     title: "The Sinless One",
-    soundId: "",
+    soundId: "2449904985",
     slug: "the-sinless-one",
     image: "/images/tracks/the-sinless-one.jpg",
-    permalink: "",
+    permalink: "https://soundcloud.com/esoteric_vibrations/the-sinless-one",
     recorded: "December 2026",
     downloadKey: "masters/the-sinless-one.mp3",
   },
