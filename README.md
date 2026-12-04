@@ -98,7 +98,7 @@ After a file exists in Blob, add `downloadKey` on that row in `src/lib/soundclou
 }
 ```
 
-One hundred and twenty-two catalog tablets already have `downloadKey`. **Lift Me Up** and **Remember-who-you Are V2** stay on the wall without a Buy button until their masters are uploaded. Starseed Child and Sunset Trap are off the wall.
+One hundred and twenty-three catalog tablets already have `downloadKey`. **Lift Me Up** and **Remember-who-you Are V2** stay on the wall without a Buy button until their masters are uploaded. Starseed Child and Sunset Trap are off the wall.
 
 ### Upload a master (Vercel Blob)
 
@@ -165,7 +165,7 @@ the track's percentile rank for energy/brightness in the catalogue:
 
 The catalogue has no genre field, so the hint is the override's `genre` or a
 title keyword (bowl/meditation → ambient, handpan, dancefloor/warehouse/pulse →
-dance, armour/kingdom/lionheart → cinematic, …). The secondary mood is the one
+dance, armour/kingdom/lionheart → cinematic, reggae/dub → reggae-dub, …). The secondary mood is the one
 a borderline track tips into when its energy or brightness rank moves ±0.08.
 
 ### Stripe (test mode first)

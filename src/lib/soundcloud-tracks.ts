@@ -1,5 +1,15 @@
 export const SOUNDCLOUD_TRACKS = [
   {
+    id: "louder-than-a-prayer",
+    title: "Louder Than a Prayer",
+    soundId: "2450045883",
+    slug: "louder-than-a-prayer",
+    image: "/images/tracks/louder-than-a-prayer.jpg",
+    permalink: "https://soundcloud.com/esoteric_vibrations/louder-than-a-prayer",
+    recorded: "December 2026",
+    downloadKey: "masters/louder-than-a-prayer.mp3",
+  },
+  {
     id: "the-sinless-one",
     title: "The Sinless One",
     soundId: "2449904985",
