@@ -89,6 +89,9 @@ test("percentile mood rules", () => {
   assert.equal(genreFromText("Where Comfort Ends"), null);
   assert.ok(GENRES.includes("hip-hop"));
   assert.ok(GENRES.includes("drum-and-bass"));
+  assert.ok(GENRES.includes("reggae-dub"));
+  assert.equal(genreFromText("Roots Reggae Dub"), "reggae-dub");
+  assert.equal(genreFromText("reggae-dub"), "reggae-dub");
 });
 
 test("outro sits on the bar grid and leaves 8–16 bars", () => {

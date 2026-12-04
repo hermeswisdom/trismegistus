@@ -47,5 +47,9 @@
   "the-sinless-one": {
     "bpm": 88,
     "genre": "hip-hop"
+  },
+  "louder-than-a-prayer": {
+    "bpm": 72,
+    "genre": "reggae-dub"
   }
 }
