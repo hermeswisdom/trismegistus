@@ -4,6 +4,7 @@
  * native player is in use and the SoundCloud iframe is not loaded.
  */
 export const WAVEFORM_URLS: Readonly<Record<string, string>> = {
+  "2450507100": "https://wave.sndcdn.com/iEbmnFT2BjJg_m.json",
   "2450045883": "https://wave.sndcdn.com/1Qba5xBWzmfY_m.json",
   "2449904985": "https://wave.sndcdn.com/GFnIiSNuBbd2_m.json",
   "2440571706": "https://wave.sndcdn.com/QCb9pyUOim3j_m.json",

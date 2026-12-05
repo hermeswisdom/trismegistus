@@ -150,6 +150,7 @@ export const GENRES = /** @type {const} */ ([
   "drum-and-bass",
   "hip-hop",
   "reggae-dub",
+  "trip-hop",
 ]);
 /** @typedef {(typeof GENRES)[number]} Genre */
 
@@ -164,6 +165,7 @@ export const GENRE_KEYWORDS = /** @type {const} */ ([
   ["drum-and-bass", /\b(drum and bass|dnb|d and b)\b/],
   ["hip-hop", /\b(hip hop|hiphop|rap)\b/],
   ["reggae-dub", /\b(reggae|dub|dubwise)\b/],
+  ["trip-hop", /\b(trip hop|triphop)\b/],
 ]);
 /** @param {string} text @returns {Genre | null} */
 export function genreFromText(text) {

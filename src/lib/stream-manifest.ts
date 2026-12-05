@@ -81,6 +81,7 @@ export const STREAM_SLUGS: readonly string[] = [
   "quartz-pulse-ritual",
   "remember-who-you-are-mp3",
   "restless-transit",
+  "safe-as-houses",
   "same-old-score",
   "saxamoan",
   "saxatone",
