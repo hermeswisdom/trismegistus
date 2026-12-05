@@ -90,6 +90,9 @@ test("percentile mood rules", () => {
   assert.ok(GENRES.includes("hip-hop"));
   assert.ok(GENRES.includes("drum-and-bass"));
   assert.ok(GENRES.includes("reggae-dub"));
+  assert.ok(GENRES.includes("trip-hop"));
+  assert.equal(genreFromText("Trip Hop"), "trip-hop");
+  assert.equal(genreFromText("trip-hop"), "trip-hop");
   assert.equal(genreFromText("Roots Reggae Dub"), "reggae-dub");
   assert.equal(genreFromText("reggae-dub"), "reggae-dub");
 });

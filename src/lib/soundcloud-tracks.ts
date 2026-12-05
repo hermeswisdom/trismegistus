@@ -1,5 +1,15 @@
 export const SOUNDCLOUD_TRACKS = [
   {
+    id: "safe-as-houses",
+    title: "Safe as Houses",
+    soundId: "2450507100",
+    slug: "safe-as-houses",
+    image: "/images/tracks/safe-as-houses.jpg",
+    permalink: "https://soundcloud.com/esoteric_vibrations/safe-as-houses",
+    recorded: "December 2026",
+    downloadKey: "masters/safe-as-houses.mp3",
+  },
+  {
     id: "louder-than-a-prayer",
     title: "Louder Than a Prayer",
     soundId: "2450045883",
