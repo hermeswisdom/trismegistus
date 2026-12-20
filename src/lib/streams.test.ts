@@ -241,7 +241,7 @@ describe("wheelWinnerFilter: every tablet can win a normal spin", () => {
     const { won } = await reachableWinners({ current: "the-sleepers-waking", landing: true, nativeInUse: true });
     for (const id of NO_STREAM) assert.equal(won.has(id), false, id);
     assert.equal(won.size, SOUNDCLOUD_TRACKS.length - 1 - NO_STREAM.length);
-    assert.equal(SOUNDCLOUD_TRACKS.length, 126);
+    assert.equal(SOUNDCLOUD_TRACKS.length, 130);
   });
 
   it("wiring: spinTablet filters only for markEntered / landing; only the automatic spins pass them", async () => {
@@ -288,6 +288,38 @@ describe("a tablet SoundCloud has not published yet (no sound id)", () => {
   it("every catalogue tablet without a sound id has a native stream", () => {
     const unpublished = SOUNDCLOUD_TRACKS.filter((t) => !canUseSoundCloud(t));
     for (const t of unpublished) assert.equal(hasStream(t.slug), true, t.id);
+  });
+  it("Warehouse Drive now has its SoundCloud sound, so a failed stream falls back to SoundCloud", () => {
+    const t = SOUNDCLOUD_TRACKS.find((x) => x.id === "warehouse-drive")!;
+    assert.equal(t.soundId, "2460624711");
+    assert.equal(t.permalink, "https://soundcloud.com/esoteric_vibrations/warehouse-drive");
+    assert.equal(streamFailureAction(t), "sc");
+    assert.equal(pickBackend({ slug: t.slug, allowNative: true, failed: new Set([t.slug]), soundCloud: canUseSoundCloud(t) }), "sc");
+    assert.equal(pickBackend({ slug: t.slug, allowNative: true, soundCloud: canUseSoundCloud(t) }), "native");
+  });
+  it("Europe's Story now has its SoundCloud sound, so a failed stream falls back to SoundCloud", () => {
+    const t = SOUNDCLOUD_TRACKS.find((x) => x.id === "europes-story")!;
+    assert.equal(t.soundId, "2460625626");
+    assert.equal(t.permalink, "https://soundcloud.com/esoteric_vibrations/europes-story");
+    assert.equal(streamFailureAction(t), "sc");
+    assert.equal(pickBackend({ slug: t.slug, allowNative: true, failed: new Set([t.slug]), soundCloud: canUseSoundCloud(t) }), "sc");
+    assert.equal(pickBackend({ slug: t.slug, allowNative: true, soundCloud: canUseSoundCloud(t) }), "native");
+  });
+  it("Drop That Dirty now has its SoundCloud sound, so a failed stream falls back to SoundCloud", () => {
+    const t = SOUNDCLOUD_TRACKS.find((x) => x.id === "drop-that-dirty")!;
+    assert.equal(t.soundId, "2460625281");
+    assert.equal(t.permalink, "https://soundcloud.com/esoteric_vibrations/drop-that-dirty");
+    assert.equal(streamFailureAction(t), "sc");
+    assert.equal(pickBackend({ slug: t.slug, allowNative: true, failed: new Set([t.slug]), soundCloud: canUseSoundCloud(t) }), "sc");
+    assert.equal(pickBackend({ slug: t.slug, allowNative: true, soundCloud: canUseSoundCloud(t) }), "native");
+  });
+  it("Quarter To Five now has its SoundCloud sound, so a failed stream falls back to SoundCloud", () => {
+    const t = SOUNDCLOUD_TRACKS.find((x) => x.id === "quarter-to-five")!;
+    assert.equal(t.soundId, "2460625509");
+    assert.equal(t.permalink, "https://soundcloud.com/esoteric_vibrations/quarter-to-five");
+    assert.equal(streamFailureAction(t), "sc");
+    assert.equal(pickBackend({ slug: t.slug, allowNative: true, failed: new Set([t.slug]), soundCloud: canUseSoundCloud(t) }), "sc");
+    assert.equal(pickBackend({ slug: t.slug, allowNative: true, soundCloud: canUseSoundCloud(t) }), "native");
   });
   it("Safe as Houses now has its SoundCloud sound, so a failed stream falls back to SoundCloud", () => {
     const t = SOUNDCLOUD_TRACKS.find((x) => x.id === "safe-as-houses")!;

@@ -55,5 +55,21 @@
   "safe-as-houses": {
     "bpm": 92,
     "genre": "trip-hop"
+  },
+  "warehouse-drive": {
+    "bpm": 124,
+    "genre": "dance"
+  },
+  "europes-story": {
+    "bpm": 124,
+    "genre": "dance"
+  },
+  "drop-that-dirty": {
+    "bpm": 124,
+    "genre": "dance"
+  },
+  "quarter-to-five": {
+    "bpm": 174,
+    "genre": "drum-and-bass"
   }
 }
