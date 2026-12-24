@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Pause, Play, Dices } from "lucide-react";
+import { Pause, Play, Dices, ListPlus } from "lucide-react";
 import { AccountNudge } from "@/components/account-nudge";
 import { AtmanWord } from "@/components/atman-word";
 import { DailyRite } from "@/components/daily-rite";
@@ -10,6 +10,8 @@ import { BuyMasterButton } from "@/components/buy-master";
 import { DownloadsShelf } from "@/components/downloads-shelf";
 import { HeartButton, ShareButton, ShareDayButton } from "@/components/track-actions";
 import { FavoritesShelf } from "@/components/favorites-shelf";
+import { PlaylistsShelf } from "@/components/playlists-shelf";
+import { usePlaylistPicker } from "@/lib/playlist-picker";
 import { SaveOfflineButton } from "@/components/save-offline";
 import { MarkButton } from "@/components/mark-button";
 import { ReadButton } from "@/components/read-button";
@@ -39,6 +41,7 @@ export function TrackWall({ focusId }: { focusId?: string } = {}) {
   const playError = usePlayer((s) => s.playError);
   const toggleTrack = usePlayer((s) => s.toggleTrack);
   const spinTablet = usePlayer((s) => s.spinTablet);
+  const openList = usePlaylistPicker((s) => s.open);
   const hydrateMarks = useMarksFeed((s) => s.hydrate);
   const namedMarks = usePlayBoard((s) => s.namedMarks);
   const listenMarks = usePlayBoard((s) => s.recent);
@@ -165,6 +168,14 @@ export function TrackWall({ focusId }: { focusId?: string } = {}) {
                 <ShareButton track={current} className="bg-elevated" />
               )}
               <MarkButton trackId={current.id} className="bg-elevated" labeled />
+              <button
+                type="button"
+                onClick={() => openList(current.id)}
+                className="inline-flex h-12 items-center gap-2 bg-elevated px-5 text-xs font-medium tracking-[0.2em] text-fg uppercase"
+              >
+                <ListPlus className="size-3.5" />
+                List
+              </button>
             </div>
             {current.guest ? null : (
             <div className="mt-3 flex flex-wrap items-end gap-2" data-hero-files="">
@@ -186,6 +197,8 @@ export function TrackWall({ focusId }: { focusId?: string } = {}) {
         dailyId={dailyId}
         onToggle={toggleTrack}
       />
+
+      <PlaylistsShelf />
 
       <DownloadsShelf />
 

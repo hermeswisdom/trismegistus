@@ -4,7 +4,8 @@
 //
 // Only indexable, canonical URLs: the home page, /ebook, /bowls, /hermes and one
 // /?tablet=<id> per track (each tablet page canonicalises to itself).
-// /download (receipt redemption) and /login are noindex, so they stay out.
+// /download (receipt redemption), /login and /playlist/<key> are noindex,
+// so they stay out (shared lists are private to the link, not catalogue pages).
 //
 // lastmod is a real modification date (YYYY-MM-DD, UTC) from git history:
 //   tablet  = newest commit touching that track's catalogue entry, its meaning

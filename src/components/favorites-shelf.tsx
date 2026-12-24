@@ -1,4 +1,6 @@
+import { ListPlus } from "lucide-react";
 import { HeartButton } from "@/components/track-actions";
+import { usePlaylistPicker } from "@/lib/playlist-picker";
 import { AccountNudge } from "@/components/account-nudge";
 import { getMeaning, type Track } from "@/lib/rooms";
 import { noteUserGesture } from "@/lib/sc-widget";
@@ -27,7 +29,7 @@ export function FavoritesShelf({
           The ones you kept.
         </h2>
         <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted">
-          Hearts stay on this phone. A name carries them. Open a cover to play.
+          Hearts stay a pile. Add any of them to a named list. A name carries both.
         </p>
         <AccountNudge className="mt-3 max-w-lg" />
 
@@ -73,6 +75,7 @@ function ShelfCard({
   isDaily: boolean;
   onToggle: () => void;
 }) {
+  const openList = usePlaylistPicker((s) => s.open);
   return (
     <li className="relative w-[9.75rem] shrink-0 snap-start sm:w-44">
       <button
@@ -111,8 +114,16 @@ function ShelfCard({
           </span>
         </span>
       </button>
-      <div className="absolute top-1.5 right-1.5 z-10">
+      <div className="absolute top-1.5 right-1.5 z-10 flex flex-col gap-1">
         <HeartButton id={track.id} className="size-10 bg-bg/55 text-fg" />
+        <button
+          type="button"
+          aria-label="Add to a list"
+          onClick={() => openList(track.id)}
+          className="flex size-10 items-center justify-center bg-bg/55 text-fg"
+        >
+          <ListPlus className="size-4" />
+        </button>
       </div>
     </li>
   );

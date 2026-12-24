@@ -50,6 +50,9 @@ function useListenStreak(dailyId: string) {
     const next = markListenDay(stored.days, today);
     writeStreak(next);
     setStreak({ count: next.count, todayMarked: true });
+    void import("@/lib/listener-client").then(({ pushListenerPrefsIfSignedIn }) =>
+      pushListenerPrefsIfSignedIn({ streakDays: next.days }),
+    );
   }, [playing, currentId, dailyId, elapsed]);
 
   return {

@@ -46,6 +46,12 @@ import {
   streamFailureAction,
   type PlayerBackend,
 } from "@/lib/streams";
+import {
+  nextInQueue,
+  previousInQueue,
+  readStoredQueue,
+  writeStoredQueue,
+} from "@/lib/play-queue";
 import { debugEvent } from "@/lib/audio-debug";
 import { wheelPlayOn } from "@/lib/wheel-rite";
 import { useWheelSpin } from "@/lib/wheel-spin";
@@ -72,6 +78,9 @@ type PlayerState = {
   backend: PlayerBackend;
   /** Tablets played before the current one (lock-screen "previous"). */
   history: string[];
+  /** Armed playlist sequence. Empty means the wall catalogue order. */
+  queueIds: string[];
+  queueTitle: string | null;
   /**
    * Whether the SoundCloud widget iframe is mounted. Not while only the
    * native player is used: the idle iframe still creates its own media
@@ -88,6 +97,8 @@ type PlayerState = {
   toggleTrack: (id: string) => void;
   playNext: () => void;
   playPrevious: () => void;
+  playQueue: (ids: readonly string[], opts?: { title?: string; source?: string }) => void;
+  clearQueue: () => void;
   retryPlay: () => void;
   /**
    * `markEntered`: the first-visit landing from Enter. `landing`: the wheel's
@@ -324,9 +335,15 @@ export const usePlayer = create<PlayerState>((set, get) => ({
   resumedOnEnter: false,
   backend: "sc",
   history: [],
+  queueIds: [],
+  queueTitle: null,
   scNeeded: false,
 
   initEngine: () => {
+    const stored = readStoredQueue();
+    if (stored && get().queueIds.length === 0) {
+      set({ queueIds: stored.ids, queueTitle: stored.title });
+    }
     if (!nativeAllowed()) {
       set({ scNeeded: true });
       return;
@@ -367,6 +384,10 @@ export const usePlayer = create<PlayerState>((set, get) => ({
   spinTablet: (opts) => {
     ensurePlaybackBridge();
     noteUserGesture();
+    if (get().queueIds.length > 0) {
+      writeStoredQueue(null);
+      set({ queueIds: [], queueTitle: null });
+    }
     if (opts?.markEntered) set({ entered: true, playError: null });
     // Only the automatic first-visit landing is limited to tablets with a
     // stream (no SoundCloud fallback, so no iframe overlay, when autoplay
@@ -447,6 +468,15 @@ export const usePlayer = create<PlayerState>((set, get) => ({
         : {}),
     });
     writeLastTablet(nextId);
+    if (
+      reset &&
+      !opts?.fromHistory &&
+      get().queueIds.length > 0 &&
+      !get().queueIds.includes(nextId)
+    ) {
+      writeStoredQueue(null);
+      set({ queueIds: [], queueTitle: null });
+    }
     if ((reset || !wasPlaying) && started !== "failed" && started !== "offline") {
       countPlay(nextId);
     }
@@ -488,6 +518,16 @@ export const usePlayer = create<PlayerState>((set, get) => ({
   },
 
   playNext: () => {
+    const queued = get().queueIds;
+    if (queued.length > 0) {
+      const next = nextInQueue(queued, get().currentId);
+      if (!next) {
+        set({ playing: false, playPending: false });
+        return;
+      }
+      get().play(next);
+      return;
+    }
     const offline = pageIsOffline();
     const order = wallTracks();
     const next = nativeAllowed()
@@ -502,8 +542,30 @@ export const usePlayer = create<PlayerState>((set, get) => ({
     get().play(next);
   },
 
+  playQueue: (ids, opts) => {
+    const unique = [...new Set(ids.filter((id) => Boolean(getTrack(id))))];
+    if (unique.length === 0) return;
+    const title = opts?.title?.trim() || "Playlist";
+    writeStoredQueue({ ids: unique, title, source: opts?.source });
+    set({ queueIds: unique, queueTitle: title, entered: true });
+    noteUserGesture();
+    get().play(unique[0], { markEntered: true });
+  },
+
+  clearQueue: () => {
+    writeStoredQueue(null);
+    set({ queueIds: [], queueTitle: null });
+  },
+
   playPrevious: () => {
     const state = get();
+    if (state.queueIds.length > 0 && state.elapsed <= 3) {
+      const prev = previousInQueue(state.queueIds, state.currentId);
+      if (prev) {
+        state.play(prev, { fromHistory: true });
+        return;
+      }
+    }
     const step = resolvePrevious({
       elapsed: state.elapsed,
       history: state.history,

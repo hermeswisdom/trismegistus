@@ -36,7 +36,7 @@ describe("public/sitemap.xml", () => {
     const all = locs(read("public/sitemap.xml"));
     for (const loc of all) {
       assert.ok(loc.startsWith("https://atmanmusic.app/"), loc);
-      assert.doesNotMatch(loc, /\/(download|login|api)\b/, loc);
+      assert.doesNotMatch(loc, /\/(download|login|api|playlist|admin)\b/, loc);
       assert.doesNotMatch(loc, /[?&](qc|debug|utm_[a-z]+|daily|session_id|receipt)=/, loc);
       const query = new URL(loc).searchParams;
       assert.deepEqual([...query.keys()].filter((k) => k !== "tablet"), [], loc);

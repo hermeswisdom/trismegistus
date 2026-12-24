@@ -10,6 +10,10 @@ import { Leaderboard } from "@/components/leaderboard";
 import { MarksBoardSync } from "@/components/marks-board-sync";
 import { MarksSheet } from "@/components/marks-sheet";
 import { MeaningSheet } from "@/components/meaning-sheet";
+import { LyricCardSheet } from "@/components/lyric-card-sheet";
+import { PlaylistPicker } from "@/components/playlist-picker";
+import { AlertsPanel } from "@/components/alerts-panel";
+import { ListenerSync } from "@/components/listener-sync";
 import { AutoMixDock } from "@/components/auto-mix";
 import { NowPlaying } from "@/components/now-playing";
 import { Signal } from "@/components/signal";
@@ -92,6 +96,7 @@ function Home() {
       <GuestCatalogSync guests={guests} />
       <LastTabletSync search={search} />
       <FavoritesSync />
+      <ListenerSync />
       <MarksBoardSync />
       <EnterGate />
       <SiteHeader />
@@ -110,6 +115,9 @@ function Home() {
       <AudioDebugPanel />
       <MarksSheet />
       <MeaningSheet />
+      <LyricCardSheet />
+      <PlaylistPicker />
+      <AlertsPanel />
     </>
   );
 }
