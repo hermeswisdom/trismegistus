@@ -51,6 +51,12 @@ export function SiteFooter() {
             Free ebook
           </a>
           <a
+            href="/submit"
+            className="text-xs tracking-[0.16em] text-subtle uppercase transition-colors duration-150 hover:text-accent"
+          >
+            Submit a track
+          </a>
+          <a
             href="/hermes"
             className="text-xs tracking-[0.16em] text-subtle uppercase transition-colors duration-150 hover:text-accent"
           >

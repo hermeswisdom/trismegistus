@@ -19,13 +19,24 @@ import { SongWheel } from "@/components/song-wheel";
 import { TrackWall } from "@/components/track-wall";
 import { focusedTrackFromSearch } from "@/lib/daily-catalog";
 import { displayMasterPricePence, trackIsForSale } from "@/lib/masters";
-import { TRACKS, getMeaning, getTrack } from "@/lib/rooms";
+import { GuestCatalogSync } from "@/components/guest-catalog-sync";
+import { TRACKS, getMeaning, getTrack, registerExtraTracks } from "@/lib/rooms";
+import { listPublishedGuests } from "@/lib/submissions-fn";
 import { publicOrigin } from "@/lib/og-card";
 import { homeCanonical, homeDescription, homeJsonLd, jsonLdMeta, tabletJsonLd } from "@/lib/seo";
 import { homeOgCard, shareMetaTags } from "@/lib/share";
 import { parseHomeSearch } from "@/lib/tablet-link";
 
 export const Route = createFileRoute("/")({
+  loader: async () => {
+    try {
+      const { guests } = await listPublishedGuests();
+      registerExtraTracks(guests);
+      return { guests };
+    } catch {
+      return { guests: [] };
+    }
+  },
   validateSearch: parseHomeSearch,
   head: ({ match }) => {
     const focus = focusedTrackFromSearch(match.search);
@@ -70,6 +81,7 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   const search = Route.useSearch();
+  const { guests } = Route.useLoaderData();
   // Server-rendered focus: a ?tablet= / ?daily=1 link renders that track's
   // name and meaning in the first HTML, before LastTabletSync runs.
   const focus = focusedTrackFromSearch(search);
@@ -77,6 +89,7 @@ function Home() {
   return (
     <>
       <div className="grain" aria-hidden="true" />
+      <GuestCatalogSync guests={guests} />
       <LastTabletSync search={search} />
       <FavoritesSync />
       <MarksBoardSync />

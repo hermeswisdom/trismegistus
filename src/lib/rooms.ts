@@ -1,5 +1,5 @@
 import { SOUNDCLOUD_TRACKS } from "./soundcloud-tracks";
-import { getMeaning } from "./meanings";
+import { getMeaning as catalogMeaning } from "./meanings";
 import { soundcloudPlayerSrc } from "./playback";
 
 export type Track = {
@@ -12,6 +12,12 @@ export type Track = {
   recorded: string;
   /** Private Blob path (`masters/<slug>.mp3`) when a raw master is for sale. */
   downloadKey?: string;
+  /** Guest / featured submissions only — absent on Atman's own catalogue. */
+  artist?: string;
+  guest?: boolean;
+  note?: string;
+  streamSrc?: string;
+  mood?: string;
 };
 
 export type StyleRoom = {
@@ -62,19 +68,41 @@ export { SOUNDCLOUD_PROFILE } from "./artist";
 
 export const FEATURED_ID = "the-sleepers-waking";
 
+/** Approved guest tablets, hydrated from the DB. Never mutates TRACKS. */
+let extraTracks: Track[] = [];
+
+export function registerExtraTracks(tracks: readonly Track[]) {
+  extraTracks = tracks.filter((t) => t.guest);
+}
+
+export function extraTrackList(): readonly Track[] {
+  return extraTracks;
+}
+
+/** Catalogue plus published guest / featured tablets. Wheel still uses TRACKS. */
+export function wallTracks(): Track[] {
+  return extraTracks.length > 0 ? [...extraTracks, ...TRACKS] : TRACKS;
+}
+
 export function getTrack(id: string) {
-  return TRACKS.find((t) => t.id === id);
+  return extraTracks.find((t) => t.id === id) ?? TRACKS.find((t) => t.id === id);
 }
 
 export function getTrackBySlug(slug: string) {
-  return TRACKS.find((t) => t.slug === slug);
+  return extraTracks.find((t) => t.slug === slug) ?? TRACKS.find((t) => t.slug === slug);
 }
 
 export function getTrackByIdOrSlug(value: string) {
   return getTrack(value) ?? getTrackBySlug(value);
 }
 
-export { getMeaning };
+export function getMeaning(trackId: string) {
+  const extra = extraTracks.find((t) => t.id === trackId);
+  if (extra) {
+    return extra.note?.trim() || `A featured guest submission by ${extra.artist ?? "a guest"}.`;
+  }
+  return catalogMeaning(trackId);
+}
 
 export function getRoom(id: string) {
   return ROOMS.find((r) => r.id === id);

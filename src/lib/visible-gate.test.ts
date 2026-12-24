@@ -102,6 +102,9 @@ const POLICY: Record<string, "play" | "heartbeat" | "deferred" | "tap" | "previe
   getConnectorReadiness: "preview", // Grok preview iframe only
   createAdminQueueItem: "tap", // /admin Upload button (admin only)
   deleteAdminQueueItem: "tap", // /admin Delete button (admin only)
+  updateAdminSubmissionSettings: "tap", // /admin Submissions mode toggle
+  approveAdminSubmission: "tap", // /admin Approve & publish
+  rejectAdminSubmission: "tap", // /admin Reject & delete
 };
 
 const SRC = new URL("../", import.meta.url).pathname;

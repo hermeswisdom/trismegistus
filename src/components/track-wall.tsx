@@ -18,7 +18,8 @@ import { useHearts } from "@/lib/hearts";
 import { savedTablets } from "@/lib/saved-tablets";
 import { useMarksFeed } from "@/lib/marks-feed";
 import { usePlayBoard } from "@/lib/play-board";
-import { TRACKS, getMeaning, type Track } from "@/lib/rooms";
+import { TRACKS, getMeaning, wallTracks, type Track } from "@/lib/rooms";
+import { GUEST_BADGE_LABEL, GUEST_FEATURED_LABEL } from "@/lib/submissions";
 import { usePlayer } from "@/lib/player-store";
 import { noteUserGesture } from "@/lib/sc-widget";
 import { playControlFace, playControlShowsPause } from "@/lib/playback";
@@ -47,12 +48,14 @@ export function TrackWall({ focusId }: { focusId?: string } = {}) {
   const [mounted, setMounted] = useState(false);
   const dailyId = dailyTrackId();
   const shownId = !mounted && focusId ? focusId : currentId;
-  const current = TRACKS.find((t) => t.id === shownId) ?? TRACKS[0];
+  const wall = wallTracks();
+  const current = wall.find((t) => t.id === shownId) ?? TRACKS[0];
   const isDaily = current?.id === dailyId;
   const face = playControlFace({ playing, playPending, playError });
   const showPause = playControlShowsPause(face);
-  const saved = savedTablets(TRACKS, hearts);
-  const tiles = savedOnly ? saved : TRACKS;
+  const saved = savedTablets(wall, hearts);
+  const tiles = savedOnly ? saved : wall;
+  const guestCount = wall.length - TRACKS.length;
 
   useEffect(() => {
     void hydrateMarks();
@@ -80,6 +83,7 @@ export function TrackWall({ focusId }: { focusId?: string } = {}) {
         <div className="relative mx-auto flex min-h-dvh max-w-6xl flex-col justify-end px-5 pb-[calc(10.5rem+env(safe-area-inset-bottom))] pt-[calc(6.5rem+env(safe-area-inset-top))] sm:px-8 sm:pb-40">
           <p className="text-xs font-medium tracking-[0.42em] text-accent uppercase">
             Atman Music · {TRACKS.length} tablets
+            {guestCount > 0 ? ` · ${guestCount} featured` : ""}
             {isDaily ? " · Today's tablet" : ""}
           </p>
           <h1 className="mt-4 phone-short:mt-2">
@@ -93,9 +97,16 @@ export function TrackWall({ focusId }: { focusId?: string } = {}) {
             // Server-rendered track name (SEO). On short phones it stays one
             // line (full text still in the HTML) and the meaning clamps to two
             // lines, so Play / Download MP3 clear the bottom player bar.
+            <>
             <h2 className="mt-4 font-display text-xl leading-tight text-fg sm:mt-5 sm:text-3xl phone-short:mt-2 phone-short:truncate">
               {current.title}
             </h2>
+            {current.guest ? (
+              <p className="mt-2 text-xs font-medium tracking-[0.22em] text-accent uppercase">
+                {current.artist ?? "Guest"} · {GUEST_FEATURED_LABEL}
+              </p>
+            ) : null}
+            </>
           ) : null}
           {current ? (
             <p className="mt-3 max-w-lg line-clamp-4 whitespace-pre-line text-lead font-light text-fg/85 phone-short:mt-2 phone-short:line-clamp-2">
@@ -155,10 +166,12 @@ export function TrackWall({ focusId }: { focusId?: string } = {}) {
               )}
               <MarkButton trackId={current.id} className="bg-elevated" labeled />
             </div>
+            {current.guest ? null : (
             <div className="mt-3 flex flex-wrap items-end gap-2" data-hero-files="">
               <SaveOfflineButton track={current} />
               <BuyMasterButton track={current} />
             </div>
+            )}
             </>
           ) : null}
         </div>
@@ -265,6 +278,11 @@ function TabletTile({
           <span className="block truncate font-display text-base leading-tight text-fg sm:text-xl">
             {track.title}
           </span>
+          {track.guest && track.artist ? (
+            <span className="mt-0.5 block truncate text-[0.65rem] tracking-[0.14em] text-accent uppercase">
+              {track.artist}
+            </span>
+          ) : null}
           <span
             className={cn(
               "mt-1.5 line-clamp-2 text-[0.7rem] leading-relaxed text-fg/80 transition-opacity duration-200 sm:mt-2 sm:line-clamp-3 sm:text-xs",
@@ -288,6 +306,10 @@ function TabletTile({
           {isDaily ? (
             <span className="inline-block bg-accent px-2 py-1 text-[0.6rem] font-medium tracking-[0.16em] text-bg uppercase">
               Today
+            </span>
+          ) : track.guest ? (
+            <span className="inline-block bg-accent/90 px-2 py-1 text-[0.6rem] font-medium tracking-[0.16em] text-bg uppercase">
+              {GUEST_BADGE_LABEL}
             </span>
           ) : null}
         </div>
@@ -319,10 +341,12 @@ function TabletTile({
           />
         </div>
         {/* Full-width under the icon row so Save / price are never clipped by the strip. */}
+        {track.guest ? null : (
         <div className="col-span-2 flex min-w-0 flex-col gap-1 [&_button]:pointer-events-auto">
           <SaveOfflineButton track={track} variant="card" />
           <BuyMasterButton track={track} variant="card" />
         </div>
+        )}
       </div>
     </li>
   );

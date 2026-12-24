@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { readFirstSpinDone, writeFirstSpinDone } from "@/lib/first-spin";
 import { readLastTablet, resolveEnterIntent, writeLastTablet } from "@/lib/last-tablet";
-import { FEATURED_ID, TRACKS, getTrack, nextTrack, randomTrack, type Track } from "@/lib/rooms";
+import { FEATURED_ID, TRACKS, getTrack, nextTrack, randomTrack, wallTracks, type Track } from "@/lib/rooms";
 import { usePlayBoard } from "@/lib/play-board";
 import { recordPlay } from "@/lib/plays";
 import { isQcBrowser } from "@/lib/qc-client";
@@ -111,6 +111,8 @@ function nativeAllowed() {
 }
 
 function backendFor(track: Track): PlayerBackend {
+  // Guest tablets have no SoundCloud id — they only play from /api/guest-stream.
+  if (track.guest) return "native";
   return pickBackend({
     slug: track.slug,
     allowNative: nativeAllowed(),
@@ -487,9 +489,10 @@ export const usePlayer = create<PlayerState>((set, get) => ({
 
   playNext: () => {
     const offline = pageIsOffline();
+    const order = wallTracks();
     const next = nativeAllowed()
-      ? nextPlayable(TRACKS, get().currentId, (slug) => {
-          const t = TRACKS.find((x) => x.slug === slug);
+      ? nextPlayable(order, get().currentId, (slug) => {
+          const t = order.find((x) => x.slug === slug);
           if (!t || backendFor(t) !== "native") return false;
           return offline ? Boolean(peekOfflineObjectUrl(slug)) : true;
         })
@@ -505,7 +508,7 @@ export const usePlayer = create<PlayerState>((set, get) => ({
       elapsed: state.elapsed,
       history: state.history,
       currentId: state.currentId,
-      order: TRACKS.map((t) => t.id),
+      order: wallTracks().map((t) => t.id),
     });
     if (step.action === "restart") {
       state.seek(0);

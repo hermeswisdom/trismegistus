@@ -1,6 +1,9 @@
+import { useState } from "react";
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { getAdminAccess, getAdminQueue } from "@/lib/admin-queue";
+import { getAdminSubmissions } from "@/lib/submissions-fn";
 import { AdminUploadQueue } from "@/components/admin-upload-queue";
+import { AdminSubmissions } from "@/components/admin-submissions";
 import { NOINDEX_META } from "@/lib/seo";
 
 /**
@@ -28,7 +31,8 @@ export const Route = createFileRoute("/admin")({
     }
     if (kind !== "admin") throw notFound();
     try {
-      return await getAdminQueue();
+      const [queue, submissions] = await Promise.all([getAdminQueue(), getAdminSubmissions()]);
+      return { ...queue, submissions };
     } catch {
       throw notFound();
     }
@@ -38,17 +42,55 @@ export const Route = createFileRoute("/admin")({
 });
 
 function AdminPage() {
-  const { items } = Route.useLoaderData();
+  const { items, submissions } = Route.useLoaderData();
+  const [tab, setTab] = useState<"queue" | "submissions">("submissions");
   return (
     <main className="min-h-dvh px-5 py-10 sm:px-8">
       <div className="mx-auto max-w-3xl">
         <p className="text-xs font-medium tracking-[0.32em] text-accent uppercase">Admin</p>
-        <h1 className="mt-3 font-display text-section text-fg">Upload queue</h1>
+        <h1 className="mt-3 font-display text-section text-fg">
+          {tab === "submissions" ? "Submissions" : "Upload queue"}
+        </h1>
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
-          Drop a track here and it waits — private, off the wall — until it is
-          picked up and published by hand.
+          {tab === "submissions"
+            ? "Guest tracks wait here — private, off the wall — until you approve and publish, or reject and delete."
+            : "Drop a track here and it waits — private, off the wall — until it is picked up and published by hand."}
         </p>
-        <AdminUploadQueue initialItems={items} />
+        <div className="mt-8 flex gap-2">
+          <button
+            type="button"
+            aria-pressed={tab === "submissions"}
+            onClick={() => setTab("submissions")}
+            className={
+              tab === "submissions"
+                ? "rounded-md bg-accent px-3 py-1.5 text-xs font-medium tracking-[0.16em] text-bg uppercase"
+                : "rounded-md border border-white/15 px-3 py-1.5 text-xs font-medium tracking-[0.16em] text-fg uppercase"
+            }
+          >
+            Submissions
+          </button>
+          <button
+            type="button"
+            aria-pressed={tab === "queue"}
+            onClick={() => setTab("queue")}
+            className={
+              tab === "queue"
+                ? "rounded-md bg-accent px-3 py-1.5 text-xs font-medium tracking-[0.16em] text-bg uppercase"
+                : "rounded-md border border-white/15 px-3 py-1.5 text-xs font-medium tracking-[0.16em] text-fg uppercase"
+            }
+          >
+            Upload queue
+          </button>
+        </div>
+        {tab === "submissions" ? (
+          <AdminSubmissions
+            pending={submissions.pending}
+            approved={submissions.approved}
+            settings={submissions.settings}
+          />
+        ) : (
+          <AdminUploadQueue initialItems={items} />
+        )}
       </div>
     </main>
   );

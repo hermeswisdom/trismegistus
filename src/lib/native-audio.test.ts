@@ -308,4 +308,15 @@ describe("native player", () => {
     assert.match(getLastPause()?.reason ?? "", /browser\/OS paused it while the page was hidden/);
     assert.equal(getLastPause()?.visibility, "hidden");
   });
+
+  it("plays a guest tablet from streamSrc, never /api/stream or masters/", () => {
+    const guest = {
+      id: "guest-abc",
+      slug: "guest-abc",
+      streamSrc: "/api/guest-stream/123e4567-e89b-42d3-a456-426614174000",
+    };
+    assert.equal(nativePlay(guest), true);
+    assert.equal(audio.src, guest.streamSrc);
+    assert.doesNotMatch(audio.src, /\/api\/stream|masters/);
+  });
 });
