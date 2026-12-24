@@ -40,8 +40,10 @@ function LoginPage() {
           Keep a name. Or remain unnamed.
         </h1>
         <p className="mt-4 max-w-md text-sm leading-relaxed text-muted sm:text-base">
-          Accounts are optional. The wall plays either way. A name remembers
-          the marks you leave and the days you return.
+          Accounts are optional. The wall plays either way. A name carries
+          hearts, named lists, the daily-rite streak, and New-Drop Alerts
+          across devices. Email and a password are enough — no paid identity
+          service required.
         </p>
         <div className="mt-10">
           <LoginForm oauthEnabled={oauthEnabled} returnTo={next} />

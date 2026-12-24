@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { getAdminAccess, getAdminQueue } from "@/lib/admin-queue";
 import { getAdminSubmissions } from "@/lib/submissions-fn";
+import { getAdminAlertStats } from "@/lib/listener-prefs";
 import { AdminUploadQueue } from "@/components/admin-upload-queue";
 import { AdminSubmissions } from "@/components/admin-submissions";
 import { NOINDEX_META } from "@/lib/seo";
@@ -32,7 +33,13 @@ export const Route = createFileRoute("/admin")({
     if (kind !== "admin") throw notFound();
     try {
       const [queue, submissions] = await Promise.all([getAdminQueue(), getAdminSubmissions()]);
-      return { ...queue, submissions };
+      let alerts = { optedIn: 0, emails: [] as string[] };
+      try {
+        alerts = await getAdminAlertStats();
+      } catch {
+        /* New-Drop Alerts count is optional; the queue still loads. */
+      }
+      return { ...queue, submissions, alerts };
     } catch {
       throw notFound();
     }
@@ -42,7 +49,7 @@ export const Route = createFileRoute("/admin")({
 });
 
 function AdminPage() {
-  const { items, submissions } = Route.useLoaderData();
+  const { items, submissions, alerts } = Route.useLoaderData();
   const [tab, setTab] = useState<"queue" | "submissions">("submissions");
   return (
     <main className="min-h-dvh px-5 py-10 sm:px-8">
@@ -55,6 +62,10 @@ function AdminPage() {
           {tab === "submissions"
             ? "Guest tracks wait here — private, off the wall — until you approve and publish, or reject and delete."
             : "Drop a track here and it waits — private, off the wall — until it is picked up and published by hand."}
+        </p>
+        <p className="mt-4 text-sm text-muted">
+          New-Drop Alerts: {alerts.optedIn} opted in
+          {alerts.emails.length > 0 ? ` · ${alerts.emails.join(", ")}` : ""}.
         </p>
         <div className="mt-8 flex gap-2">
           <button

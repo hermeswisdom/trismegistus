@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { AccountLink } from "@/components/account-menu";
+import { AlertsBell } from "@/components/alerts-panel";
 import { SiteMark } from "@/components/site-mark";
 import { InstallAppButton } from "@/components/install-app";
 import { VisitorBadge } from "@/components/visitor-badge";
@@ -10,6 +11,7 @@ import { usePlayer } from "@/lib/player-store";
 const LINKS = [
   { href: "#work", label: "Wall" },
   { href: "#saved", label: "Saved" },
+  { href: "#lists", label: "Lists" },
   { href: "#downloads", label: "Downloads" },
   { href: "#wheel", label: "Wheel" },
   { href: "#bowls", label: "Bowls" },
@@ -71,6 +73,7 @@ export function SiteHeader() {
             compactBelowXl
             className="text-xs font-medium tracking-[0.22em] whitespace-nowrap text-muted uppercase transition-colors duration-150 hover:text-accent"
           />
+          <AlertsBell />
           <AccountLink />
         </nav>
         <button
@@ -123,6 +126,12 @@ export function SiteHeader() {
               onPrompt={() => setOpen(false)}
               className="mt-4 inline-flex min-h-11 items-center font-display text-3xl text-fg"
             />
+          </div>
+          <div className="mt-8">
+            <p className="text-xs tracking-[0.28em] text-subtle uppercase">New drops</p>
+            <div className="mt-4">
+              <AlertsBell className="size-auto min-h-11 justify-start gap-3 px-0 text-fg" />
+            </div>
           </div>
           <div className="mt-8">
             <p className="text-xs tracking-[0.28em] text-subtle uppercase">The name</p>

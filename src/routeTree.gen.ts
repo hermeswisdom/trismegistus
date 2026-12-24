@@ -18,6 +18,7 @@ import { Route as HermesRouteImport } from './routes/hermes'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as SubmitRouteImport } from './routes/submit'
 import { Route as ApiOgRouteImport } from './routes/api/og'
+import { Route as PlaylistKeyRouteImport } from './routes/playlist/$key'
 import { Route as TSlugRouteImport } from './routes/t/$slug'
 import { Route as ApiAdminBlobUploadRouteImport } from './routes/api/admin/blob-upload'
 import { Route as ApiAdminQueueRouteImport } from './routes/api/admin/queue'
@@ -76,6 +77,11 @@ const SubmitRoute = SubmitRouteImport.update({
 const ApiOgRoute = ApiOgRouteImport.update({
   id: '/api/og',
   path: '/api/og',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlaylistKeyRoute = PlaylistKeyRouteImport.update({
+  id: '/playlist/$key',
+  path: '/playlist/$key',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TSlugRoute = TSlugRouteImport.update({
@@ -160,6 +166,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/submit': typeof SubmitRoute
   '/api/og': typeof ApiOgRoute
+  '/playlist/$key': typeof PlaylistKeyRoute
   '/t/$slug': typeof TSlugRoute
   '/api/admin/blob-upload': typeof ApiAdminBlobUploadRoute
   '/api/admin/queue': typeof ApiAdminQueueRoute
@@ -185,6 +192,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/submit': typeof SubmitRoute
   '/api/og': typeof ApiOgRoute
+  '/playlist/$key': typeof PlaylistKeyRoute
   '/t/$slug': typeof TSlugRoute
   '/api/admin/blob-upload': typeof ApiAdminBlobUploadRoute
   '/api/admin/queue': typeof ApiAdminQueueRoute
@@ -211,6 +219,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/submit': typeof SubmitRoute
   '/api/og': typeof ApiOgRoute
+  '/playlist/$key': typeof PlaylistKeyRoute
   '/t/$slug': typeof TSlugRoute
   '/api/admin/blob-upload': typeof ApiAdminBlobUploadRoute
   '/api/admin/queue': typeof ApiAdminQueueRoute
@@ -238,6 +247,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/submit'
     | '/api/og'
+    | '/playlist/$key'
     | '/t/$slug'
     | '/api/admin/blob-upload'
     | '/api/admin/queue'
@@ -263,6 +273,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/submit'
     | '/api/og'
+    | '/playlist/$key'
     | '/t/$slug'
     | '/api/admin/blob-upload'
     | '/api/admin/queue'
@@ -288,6 +299,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/submit'
     | '/api/og'
+    | '/playlist/$key'
     | '/t/$slug'
     | '/api/admin/blob-upload'
     | '/api/admin/queue'
@@ -314,6 +326,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   SubmitRoute: typeof SubmitRoute
   ApiOgRoute: typeof ApiOgRoute
+  PlaylistKeyRoute: typeof PlaylistKeyRoute
   TSlugRoute: typeof TSlugRoute
   ApiAdminBlobUploadRoute: typeof ApiAdminBlobUploadRoute
   ApiAdminQueueRoute: typeof ApiAdminQueueRoute
@@ -393,6 +406,13 @@ declare module '@tanstack/react-router' {
       path: '/api/og'
       fullPath: '/api/og'
       preLoaderRoute: typeof ApiOgRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/playlist/$key': {
+      id: '/playlist/$key'
+      path: '/playlist/$key'
+      fullPath: '/playlist/$key'
+      preLoaderRoute: typeof PlaylistKeyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/t/$slug': {
@@ -506,6 +526,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   SubmitRoute: SubmitRoute,
   ApiOgRoute: ApiOgRoute,
+  PlaylistKeyRoute: PlaylistKeyRoute,
   TSlugRoute: TSlugRoute,
   ApiAdminBlobUploadRoute: ApiAdminBlobUploadRoute,
   ApiAdminQueueRoute: ApiAdminQueueRoute,

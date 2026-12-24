@@ -26,7 +26,7 @@ export function AccountNudge({
       <p className={cn("text-xs leading-relaxed text-subtle", className)}>
         {forMarks
           ? `Marks leave as ${name}. The board still stays unnamed.`
-          : `Signed in as ${name}. Saved tablets travel with the name.`}
+          : `Signed in as ${name}. Hearts, lists and the daily streak travel with the name.`}
       </p>
     );
   }
@@ -41,7 +41,7 @@ export function AccountNudge({
       </Link>
       {forMarks
         ? " so a mark feels like yours. The wall still plays unnamed."
-        : " to save tablets and resume the last one on return."}
+        : " to carry hearts, lists and the daily streak to another device."}
     </p>
   );
 }

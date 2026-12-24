@@ -105,6 +105,11 @@ const POLICY: Record<string, "play" | "heartbeat" | "deferred" | "tap" | "previe
   updateAdminSubmissionSettings: "tap", // /admin Submissions mode toggle
   approveAdminSubmission: "tap", // /admin Approve & publish
   rejectAdminSubmission: "tap", // /admin Reject & delete
+  saveMyPlaylist: "tap", // Lists shelf / picker
+  deleteMyPlaylist: "tap", // Lists shelf delete
+  syncMyPlaylists: "tap", // Lists shelf + sign-in merge (ListenerSync also gates with whenVisible)
+  syncMyListenerPrefs: "tap", // Daily-rite streak + New-Drop visit (ListenerSync also gates)
+  setMyAlertsPrefs: "tap", // New-Drop Alerts opt-in / unsubscribe
 };
 
 const SRC = new URL("../", import.meta.url).pathname;

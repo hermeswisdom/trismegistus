@@ -140,7 +140,11 @@ describe("canonicals", () => {
     assert.match(index, /homeCanonical\(/);
     assert.match(read("src/routes/ebook.tsx"), /rel: "canonical"/);
     assert.match(read("src/routes/bowls.tsx"), /rel: "canonical"/);
-    for (const route of ["src/routes/download.tsx", "src/routes/login.tsx"]) {
+    for (const route of [
+      "src/routes/download.tsx",
+      "src/routes/login.tsx",
+      "src/routes/playlist/$key.tsx",
+    ]) {
       const src = read(route);
       assert.match(src, /NOINDEX_META/, route);
       assert.doesNotMatch(src, /rel: "canonical"/, route);

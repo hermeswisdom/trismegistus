@@ -155,6 +155,7 @@ export function NowPlaying() {
   const playNext = usePlayer((s) => s.playNext);
   const retryPlay = usePlayer((s) => s.retryPlay);
   const spinTablet = usePlayer((s) => s.spinTablet);
+  const queueTitle = usePlayer((s) => s.queueTitle);
   const seek = usePlayer((s) => s.seek);
   const setTiming = usePlayer((s) => s.setTiming);
   const hydrateHearts = useHearts((s) => s.hydrate);
@@ -345,9 +346,11 @@ export function NowPlaying() {
             {current.title}
           </p>
           <p className="truncate text-[0.7rem] tracking-wider text-subtle sm:text-xs">
-            {current.guest && current.artist
-              ? `${current.artist} · Guest`
-              : getMeaning(current.id)}
+            {queueTitle
+              ? `List · ${queueTitle}`
+              : current.guest && current.artist
+                ? `${current.artist} · Guest`
+                : getMeaning(current.id)}
           </p>
         </div>
         <ReadButton

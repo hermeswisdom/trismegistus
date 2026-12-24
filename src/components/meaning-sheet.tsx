@@ -1,6 +1,10 @@
-import { Play, X } from "lucide-react";
+import { useEffect } from "react";
+import { ListPlus, Play, Quote, X } from "lucide-react";
 import { BuyMasterButton } from "@/components/buy-master";
 import { SaveOfflineButton } from "@/components/save-offline";
+import { hasShareableLyrics, splitLyricLines } from "@/lib/lyric-lines";
+import { useLyricCard } from "@/lib/lyric-card-store";
+import { usePlaylistPicker } from "@/lib/playlist-picker";
 import { getMeaning, getTrack } from "@/lib/rooms";
 import { useMeaningSheet } from "@/lib/meaning-sheet";
 import { usePlayer } from "@/lib/player-store";
@@ -13,6 +17,20 @@ export function MeaningSheet() {
   const play = usePlayer((s) => s.play);
   const track = trackId ? getTrack(trackId) : undefined;
   const meaning = trackId ? getMeaning(trackId) : "";
+  const selected = useLyricCard((s) => s.selected);
+  const lyricTrack = useLyricCard((s) => s.trackId);
+  const startCard = useLyricCard((s) => s.start);
+  const toggleLine = useLyricCard((s) => s.toggleLine);
+  const quickPick = useLyricCard((s) => s.quickPick);
+  const openGenerator = useLyricCard((s) => s.openGenerator);
+  const openList = usePlaylistPicker((s) => s.open);
+  const shareable = hasShareableLyrics(meaning);
+  const lines = splitLyricLines(meaning);
+  const activeSelected = lyricTrack === trackId ? selected : [];
+
+  useEffect(() => {
+    if (trackId && shareable) startCard(trackId);
+  }, [trackId, shareable, startCard]);
 
   return (
     <div
@@ -71,9 +89,38 @@ export function MeaningSheet() {
               className="mt-8 aspect-video w-full object-cover"
             />
           ) : null}
-          <p className="mt-8 whitespace-pre-line font-display text-xl leading-relaxed text-fg sm:text-2xl">
-            {meaning}
-          </p>
+          {shareable ? (
+            <>
+              <p className="mt-6 text-xs tracking-[0.2em] text-subtle uppercase">
+                Tap 1–4 lines for a lyric card
+              </p>
+              <div className="mt-4 space-y-1">
+                {lines.map((line) => {
+                  const on = activeSelected.includes(line.index);
+                  return (
+                    <button
+                      key={line.index}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => toggleLine(line.index)}
+                      className={cn(
+                        "block w-full px-3 py-2 text-left font-display text-xl leading-relaxed sm:text-2xl",
+                        on
+                          ? "bg-accent/15 text-fg ring-1 ring-accent"
+                          : "text-fg/90 hover:bg-elevated",
+                      )}
+                    >
+                      {line.text}
+                    </button>
+                  );
+                })}
+              </div>
+            </>
+          ) : (
+            <p className="mt-8 whitespace-pre-line font-display text-xl leading-relaxed text-fg sm:text-2xl">
+              {meaning}
+            </p>
+          )}
           {track ? (
             <div className="mt-8 flex flex-wrap items-end gap-2">
               <button
@@ -87,6 +134,37 @@ export function MeaningSheet() {
               >
                 <Play className="size-3.5" fill="currentColor" />
                 Play the tablet
+              </button>
+              {shareable ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => quickPick()}
+                    className="inline-flex h-12 items-center gap-2 bg-elevated px-5 text-xs font-medium tracking-[0.2em] text-fg uppercase"
+                  >
+                    <Quote className="size-3.5" />
+                    Standout
+                  </button>
+                  <button
+                    type="button"
+                    disabled={activeSelected.length === 0}
+                    onClick={() => {
+                      openGenerator();
+                    }}
+                    className="inline-flex h-12 items-center gap-2 bg-elevated px-5 text-xs font-medium tracking-[0.2em] text-fg uppercase disabled:opacity-40"
+                  >
+                    Make card
+                    {activeSelected.length > 0 ? ` · ${activeSelected.length}` : ""}
+                  </button>
+                </>
+              ) : null}
+              <button
+                type="button"
+                onClick={() => openList(track.id)}
+                className="inline-flex h-12 items-center gap-2 bg-elevated px-5 text-xs font-medium tracking-[0.2em] text-fg uppercase"
+              >
+                <ListPlus className="size-3.5" />
+                Add to a list
               </button>
               <SaveOfflineButton track={track} variant="sheet" />
               <BuyMasterButton track={track} />
