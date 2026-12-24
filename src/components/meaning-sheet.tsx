@@ -49,6 +49,11 @@ export function MeaningSheet() {
               >
                 {track?.title ?? "Tablet"}
               </h2>
+              {track?.guest && track.artist ? (
+                <p className="mt-1 text-xs font-medium tracking-[0.22em] text-accent uppercase">
+                  {track.artist} · Featured
+                </p>
+              ) : null}
             </div>
             <button
               type="button"

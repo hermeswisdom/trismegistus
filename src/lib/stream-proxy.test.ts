@@ -1,7 +1,12 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { blobHostFromToken, sameOriginStreamPath, streamVia } from "./stream-proxy.ts";
+import {
+  blobHostFromToken,
+  sameOriginStreamPath,
+  sameOriginSubmissionPath,
+  streamVia,
+} from "./stream-proxy.ts";
 
 const HOST = "abcdef123.private.blob.vercel-storage.com";
 
@@ -41,6 +46,28 @@ describe("same-origin streams", () => {
     const vite = readFileSync(new URL("../../vite.config.ts", import.meta.url), "utf8");
     assert.match(vite, /SAME_ORIGIN_STREAM_HQ_PREFIX/);
     assert.match(vite, /streams-hq\/\*\*/);
+    assert.doesNotMatch(vite, /\/masters\/\*\*/);
+  });
+
+  it("maps a presigned submissions/ URL to /media/submissions/, never masters/", () => {
+    const id = "123e4567-e89b-42d3-a456-426614174000";
+    assert.equal(
+      sameOriginSubmissionPath(`https://${HOST}/submissions/${id}.mp3?vercel-blob-signature=x`, HOST),
+      `/media/submissions/${id}.mp3?vercel-blob-signature=x`,
+    );
+    assert.equal(
+      sameOriginSubmissionPath(`https://${HOST}/submissions/${id}-cover.jpg?s=1`, HOST),
+      `/media/submissions/${id}-cover.jpg?s=1`,
+    );
+    assert.equal(sameOriginSubmissionPath(`https://${HOST}/masters/awake.mp3?s=1`, HOST), null);
+    assert.equal(sameOriginSubmissionPath(`https://${HOST}/streams/awake.mp3?s=1`, HOST), null);
+    assert.equal(sameOriginSubmissionPath(`https://evil.example/submissions/${id}.mp3`, HOST), null);
+  });
+
+  it("the CDN rewrite covers submissions/, never masters/", () => {
+    const vite = readFileSync(new URL("../../vite.config.ts", import.meta.url), "utf8");
+    assert.match(vite, /SAME_ORIGIN_SUBMISSIONS_PREFIX/);
+    assert.match(vite, /submissions\/\*\*/);
     assert.doesNotMatch(vite, /\/masters\/\*\*/);
   });
 

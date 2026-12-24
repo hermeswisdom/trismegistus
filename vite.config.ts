@@ -15,6 +15,7 @@ import {
   blobHostFromToken,
   SAME_ORIGIN_STREAM_HQ_PREFIX,
   SAME_ORIGIN_STREAM_PREFIX,
+  SAME_ORIGIN_SUBMISSIONS_PREFIX,
 } from "./src/lib/stream-proxy.ts";
 import { ebookHeaders } from "./src/lib/ebook.ts";
 
@@ -221,6 +222,10 @@ export default defineConfig(({ command, isPreview }) => ({
                     },
                     [`${SAME_ORIGIN_STREAM_HQ_PREFIX}**`]: {
                       proxy: `https://${streamProxyHost}/streams-hq/**`,
+                      headers: { "x-robots-tag": "noindex" },
+                    },
+                    [`${SAME_ORIGIN_SUBMISSIONS_PREFIX}**`]: {
+                      proxy: `https://${streamProxyHost}/submissions/**`,
                       headers: { "x-robots-tag": "noindex" },
                     },
                   }

@@ -18,3 +18,4 @@ coverage
 .tanstack
 .vite
 .venv-analysis
+.data

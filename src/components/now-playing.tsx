@@ -345,7 +345,9 @@ export function NowPlaying() {
             {current.title}
           </p>
           <p className="truncate text-[0.7rem] tracking-wider text-subtle sm:text-xs">
-            {getMeaning(current.id)}
+            {current.guest && current.artist
+              ? `${current.artist} · Guest`
+              : getMeaning(current.id)}
           </p>
         </div>
         <ReadButton

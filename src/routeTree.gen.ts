@@ -16,16 +16,22 @@ import { Route as DownloadRouteImport } from './routes/download'
 import { Route as EbookRouteImport } from './routes/ebook'
 import { Route as HermesRouteImport } from './routes/hermes'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as SubmitRouteImport } from './routes/submit'
 import { Route as ApiOgRouteImport } from './routes/api/og'
 import { Route as TSlugRouteImport } from './routes/t/$slug'
 import { Route as ApiAdminBlobUploadRouteImport } from './routes/api/admin/blob-upload'
 import { Route as ApiAdminQueueRouteImport } from './routes/api/admin/queue'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ApiEbookHitRouteImport } from './routes/api/ebook/hit'
+import { Route as ApiGuestCoverIdRouteImport } from './routes/api/guest-cover/$id'
+import { Route as ApiGuestStreamIdRouteImport } from './routes/api/guest-stream/$id'
 import { Route as ApiMastersDownloadRouteImport } from './routes/api/masters/download'
 import { Route as ApiStatsWeeklyRouteImport } from './routes/api/stats/weekly'
 import { Route as ApiStreamSlugRouteImport } from './routes/api/stream/$slug'
 import { Route as ApiStripeWebhookRouteImport } from './routes/api/stripe/webhook'
+import { Route as ApiSubmitIndexRouteImport } from './routes/api/submit/index'
+import { Route as ApiSubmitBlobUploadRouteImport } from './routes/api/submit/blob-upload'
+import { Route as ApiAdminSubmissionMediaIdRouteImport } from './routes/api/admin/submission-media/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -62,6 +68,11 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SubmitRoute = SubmitRouteImport.update({
+  id: '/submit',
+  path: '/submit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiOgRoute = ApiOgRouteImport.update({
   id: '/api/og',
   path: '/api/og',
@@ -92,6 +103,16 @@ const ApiEbookHitRoute = ApiEbookHitRouteImport.update({
   path: '/api/ebook/hit',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiGuestCoverIdRoute = ApiGuestCoverIdRouteImport.update({
+  id: '/api/guest-cover/$id',
+  path: '/api/guest-cover/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiGuestStreamIdRoute = ApiGuestStreamIdRouteImport.update({
+  id: '/api/guest-stream/$id',
+  path: '/api/guest-stream/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiMastersDownloadRoute = ApiMastersDownloadRouteImport.update({
   id: '/api/masters/download',
   path: '/api/masters/download',
@@ -112,6 +133,22 @@ const ApiStripeWebhookRoute = ApiStripeWebhookRouteImport.update({
   path: '/api/stripe/webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiSubmitIndexRoute = ApiSubmitIndexRouteImport.update({
+  id: '/api/submit/',
+  path: '/api/submit/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSubmitBlobUploadRoute = ApiSubmitBlobUploadRouteImport.update({
+  id: '/api/submit/blob-upload',
+  path: '/api/submit/blob-upload',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminSubmissionMediaIdRoute =
+  ApiAdminSubmissionMediaIdRouteImport.update({
+    id: '/api/admin/submission-media/$id',
+    path: '/api/admin/submission-media/$id',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -121,16 +158,22 @@ export interface FileRoutesByFullPath {
   '/ebook': typeof EbookRoute
   '/hermes': typeof HermesRoute
   '/login': typeof LoginRoute
+  '/submit': typeof SubmitRoute
   '/api/og': typeof ApiOgRoute
   '/t/$slug': typeof TSlugRoute
   '/api/admin/blob-upload': typeof ApiAdminBlobUploadRoute
   '/api/admin/queue': typeof ApiAdminQueueRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/ebook/hit': typeof ApiEbookHitRoute
+  '/api/guest-cover/$id': typeof ApiGuestCoverIdRoute
+  '/api/guest-stream/$id': typeof ApiGuestStreamIdRoute
   '/api/masters/download': typeof ApiMastersDownloadRoute
   '/api/stats/weekly': typeof ApiStatsWeeklyRoute
   '/api/stream/$slug': typeof ApiStreamSlugRoute
   '/api/stripe/webhook': typeof ApiStripeWebhookRoute
+  '/api/submit/blob-upload': typeof ApiSubmitBlobUploadRoute
+  '/api/submit/': typeof ApiSubmitIndexRoute
+  '/api/admin/submission-media/$id': typeof ApiAdminSubmissionMediaIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -140,16 +183,22 @@ export interface FileRoutesByTo {
   '/ebook': typeof EbookRoute
   '/hermes': typeof HermesRoute
   '/login': typeof LoginRoute
+  '/submit': typeof SubmitRoute
   '/api/og': typeof ApiOgRoute
   '/t/$slug': typeof TSlugRoute
   '/api/admin/blob-upload': typeof ApiAdminBlobUploadRoute
   '/api/admin/queue': typeof ApiAdminQueueRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/ebook/hit': typeof ApiEbookHitRoute
+  '/api/guest-cover/$id': typeof ApiGuestCoverIdRoute
+  '/api/guest-stream/$id': typeof ApiGuestStreamIdRoute
   '/api/masters/download': typeof ApiMastersDownloadRoute
   '/api/stats/weekly': typeof ApiStatsWeeklyRoute
   '/api/stream/$slug': typeof ApiStreamSlugRoute
   '/api/stripe/webhook': typeof ApiStripeWebhookRoute
+  '/api/submit/blob-upload': typeof ApiSubmitBlobUploadRoute
+  '/api/submit': typeof ApiSubmitIndexRoute
+  '/api/admin/submission-media/$id': typeof ApiAdminSubmissionMediaIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -160,16 +209,22 @@ export interface FileRoutesById {
   '/ebook': typeof EbookRoute
   '/hermes': typeof HermesRoute
   '/login': typeof LoginRoute
+  '/submit': typeof SubmitRoute
   '/api/og': typeof ApiOgRoute
   '/t/$slug': typeof TSlugRoute
   '/api/admin/blob-upload': typeof ApiAdminBlobUploadRoute
   '/api/admin/queue': typeof ApiAdminQueueRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/ebook/hit': typeof ApiEbookHitRoute
+  '/api/guest-cover/$id': typeof ApiGuestCoverIdRoute
+  '/api/guest-stream/$id': typeof ApiGuestStreamIdRoute
   '/api/masters/download': typeof ApiMastersDownloadRoute
   '/api/stats/weekly': typeof ApiStatsWeeklyRoute
   '/api/stream/$slug': typeof ApiStreamSlugRoute
   '/api/stripe/webhook': typeof ApiStripeWebhookRoute
+  '/api/submit/blob-upload': typeof ApiSubmitBlobUploadRoute
+  '/api/submit/': typeof ApiSubmitIndexRoute
+  '/api/admin/submission-media/$id': typeof ApiAdminSubmissionMediaIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -181,16 +236,22 @@ export interface FileRouteTypes {
     | '/ebook'
     | '/hermes'
     | '/login'
+    | '/submit'
     | '/api/og'
     | '/t/$slug'
     | '/api/admin/blob-upload'
     | '/api/admin/queue'
     | '/api/auth/$'
     | '/api/ebook/hit'
+    | '/api/guest-cover/$id'
+    | '/api/guest-stream/$id'
     | '/api/masters/download'
     | '/api/stats/weekly'
     | '/api/stream/$slug'
     | '/api/stripe/webhook'
+    | '/api/submit/blob-upload'
+    | '/api/submit/'
+    | '/api/admin/submission-media/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -200,16 +261,22 @@ export interface FileRouteTypes {
     | '/ebook'
     | '/hermes'
     | '/login'
+    | '/submit'
     | '/api/og'
     | '/t/$slug'
     | '/api/admin/blob-upload'
     | '/api/admin/queue'
     | '/api/auth/$'
     | '/api/ebook/hit'
+    | '/api/guest-cover/$id'
+    | '/api/guest-stream/$id'
     | '/api/masters/download'
     | '/api/stats/weekly'
     | '/api/stream/$slug'
     | '/api/stripe/webhook'
+    | '/api/submit/blob-upload'
+    | '/api/submit'
+    | '/api/admin/submission-media/$id'
   id:
     | '__root__'
     | '/'
@@ -219,16 +286,22 @@ export interface FileRouteTypes {
     | '/ebook'
     | '/hermes'
     | '/login'
+    | '/submit'
     | '/api/og'
     | '/t/$slug'
     | '/api/admin/blob-upload'
     | '/api/admin/queue'
     | '/api/auth/$'
     | '/api/ebook/hit'
+    | '/api/guest-cover/$id'
+    | '/api/guest-stream/$id'
     | '/api/masters/download'
     | '/api/stats/weekly'
     | '/api/stream/$slug'
     | '/api/stripe/webhook'
+    | '/api/submit/blob-upload'
+    | '/api/submit/'
+    | '/api/admin/submission-media/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -239,16 +312,22 @@ export interface RootRouteChildren {
   EbookRoute: typeof EbookRoute
   HermesRoute: typeof HermesRoute
   LoginRoute: typeof LoginRoute
+  SubmitRoute: typeof SubmitRoute
   ApiOgRoute: typeof ApiOgRoute
   TSlugRoute: typeof TSlugRoute
   ApiAdminBlobUploadRoute: typeof ApiAdminBlobUploadRoute
   ApiAdminQueueRoute: typeof ApiAdminQueueRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiEbookHitRoute: typeof ApiEbookHitRoute
+  ApiGuestCoverIdRoute: typeof ApiGuestCoverIdRoute
+  ApiGuestStreamIdRoute: typeof ApiGuestStreamIdRoute
   ApiMastersDownloadRoute: typeof ApiMastersDownloadRoute
   ApiStatsWeeklyRoute: typeof ApiStatsWeeklyRoute
   ApiStreamSlugRoute: typeof ApiStreamSlugRoute
   ApiStripeWebhookRoute: typeof ApiStripeWebhookRoute
+  ApiSubmitBlobUploadRoute: typeof ApiSubmitBlobUploadRoute
+  ApiSubmitIndexRoute: typeof ApiSubmitIndexRoute
+  ApiAdminSubmissionMediaIdRoute: typeof ApiAdminSubmissionMediaIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -302,6 +381,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/submit': {
+      id: '/submit'
+      path: '/submit'
+      fullPath: '/submit'
+      preLoaderRoute: typeof SubmitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/og': {
       id: '/api/og'
       path: '/api/og'
@@ -344,6 +430,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiEbookHitRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/guest-cover/$id': {
+      id: '/api/guest-cover/$id'
+      path: '/api/guest-cover/$id'
+      fullPath: '/api/guest-cover/$id'
+      preLoaderRoute: typeof ApiGuestCoverIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/guest-stream/$id': {
+      id: '/api/guest-stream/$id'
+      path: '/api/guest-stream/$id'
+      fullPath: '/api/guest-stream/$id'
+      preLoaderRoute: typeof ApiGuestStreamIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/masters/download': {
       id: '/api/masters/download'
       path: '/api/masters/download'
@@ -372,6 +472,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiStripeWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/submit/': {
+      id: '/api/submit/'
+      path: '/api/submit'
+      fullPath: '/api/submit/'
+      preLoaderRoute: typeof ApiSubmitIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/submit/blob-upload': {
+      id: '/api/submit/blob-upload'
+      path: '/api/submit/blob-upload'
+      fullPath: '/api/submit/blob-upload'
+      preLoaderRoute: typeof ApiSubmitBlobUploadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/submission-media/$id': {
+      id: '/api/admin/submission-media/$id'
+      path: '/api/admin/submission-media/$id'
+      fullPath: '/api/admin/submission-media/$id'
+      preLoaderRoute: typeof ApiAdminSubmissionMediaIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -383,16 +504,22 @@ const rootRouteChildren: RootRouteChildren = {
   EbookRoute: EbookRoute,
   HermesRoute: HermesRoute,
   LoginRoute: LoginRoute,
+  SubmitRoute: SubmitRoute,
   ApiOgRoute: ApiOgRoute,
   TSlugRoute: TSlugRoute,
   ApiAdminBlobUploadRoute: ApiAdminBlobUploadRoute,
   ApiAdminQueueRoute: ApiAdminQueueRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiEbookHitRoute: ApiEbookHitRoute,
+  ApiGuestCoverIdRoute: ApiGuestCoverIdRoute,
+  ApiGuestStreamIdRoute: ApiGuestStreamIdRoute,
   ApiMastersDownloadRoute: ApiMastersDownloadRoute,
   ApiStatsWeeklyRoute: ApiStatsWeeklyRoute,
   ApiStreamSlugRoute: ApiStreamSlugRoute,
   ApiStripeWebhookRoute: ApiStripeWebhookRoute,
+  ApiSubmitBlobUploadRoute: ApiSubmitBlobUploadRoute,
+  ApiSubmitIndexRoute: ApiSubmitIndexRoute,
+  ApiAdminSubmissionMediaIdRoute: ApiAdminSubmissionMediaIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

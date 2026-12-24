@@ -38,7 +38,14 @@ export const NATIVE_CONFIRM_MS = 15000;
 /** A muted in-tap prime stops by itself after this long. */
 export const NATIVE_PRIME_MAX_MS = 12000;
 
-type NativeTrack = { id: string; slug: string };
+export type NativeTrack = { id: string; slug: string; streamSrc?: string | null };
+
+/** Guest tablets stream from /api/guest-stream/<uuid>, not /api/stream/<slug>. */
+const streamSrcBySlug = new Map<string, string>();
+
+function rememberStreamSrc(track: NativeTrack) {
+  if (track.streamSrc) streamSrcBySlug.set(track.slug, track.streamSrc);
+}
 
 let el: HTMLAudioElement | null = null;
 let activeId: string | null = null;
@@ -64,7 +71,7 @@ function isLocalSrc(url: string | null | undefined): boolean {
 
 /** Network URL for a tablet: /api/stream/<slug>, plus ?via=direct for the A/B. */
 function networkSrcFor(slug: string, extra?: Record<string, string>): string | null {
-  const base = streamUrl(slug);
+  const base = streamSrcBySlug.get(slug) || streamUrl(slug);
   if (!base) return null;
   const q = new URLSearchParams(extra);
   if (typeof window !== "undefined" && streamVia(window.location.search) === "direct") q.set("via", "direct");
@@ -313,6 +320,7 @@ function applySrc(a: HTMLAudioElement, url: string, keepTime: number | null) {
 }
 
 function cue(a: HTMLAudioElement, track: NativeTrack): boolean {
+  rememberStreamSrc(track);
   const url = srcFor(track.slug);
   if (!url) return false;
   const current = a.getAttribute("src") || "";
@@ -366,6 +374,7 @@ export function nativeAdoptLocalSave(slug: string): boolean {
  * and play() run in this turn so the gesture / iOS media session carries.
  */
 export function nativePlay(track: NativeTrack): boolean {
+  rememberStreamSrc(track);
   const a = ensureEl();
   if (!a || !srcFor(track.slug)) return false;
   stopPrime();
@@ -443,6 +452,7 @@ export function nativeSeek(seconds: number) {
  * without a gesture on landing (iOS). No-op once the element has played.
  */
 export function nativePrime(track: NativeTrack): boolean {
+  rememberStreamSrc(track);
   if (unlocked || priming) return false;
   const a = ensureEl();
   if (!a || !srcFor(track.slug)) return false;
@@ -498,6 +508,7 @@ export function resetNativeForTests() {
   pauseCall = null;
   failed.clear();
   listeners.clear();
+  streamSrcBySlug.clear();
 }
 
 // Declare playback audio before any tap (and again right before each play()).
