@@ -2,10 +2,10 @@ export const SOUNDCLOUD_TRACKS = [
   {
     id: "lights-still-on",
     title: "Lights Still On",
-    soundId: "",
+    soundId: "2463959535",
     slug: "lights-still-on",
     image: "/images/tracks/lights-still-on.jpg",
-    permalink: "",
+    permalink: "https://soundcloud.com/esoteric_vibrations/lights-still-on",
     recorded: "December 2026",
     downloadKey: "masters/lights-still-on.mp3",
   },
