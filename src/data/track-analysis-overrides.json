@@ -71,5 +71,9 @@
   "quarter-to-five": {
     "bpm": 174,
     "genre": "drum-and-bass"
+  },
+  "lights-still-on": {
+    "bpm": 124,
+    "genre": "dance"
   }
 }

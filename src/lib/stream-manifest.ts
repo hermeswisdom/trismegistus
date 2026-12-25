@@ -52,6 +52,7 @@ export const STREAM_SLUGS: readonly string[] = [
   "infinite-spark-of-atoms",
   "infinite-spark-of-atoms-1",
   "let-that-fear-go",
+  "lights-still-on",
   "louder-than-a-prayer",
   "makers-make",
   "marble-heartbeats",
