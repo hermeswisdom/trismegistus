@@ -13,7 +13,9 @@
  *
  * Always rewrites src/lib/stream-manifest.ts with the slugs that have a
  * stream on disk (uploaded when --upload), so the player knows which tablets
- * can use the native <audio> path. Needs ffmpeg with libmp3lame.
+ * can use the native <audio> path. Also writes public/waveforms/<slug>.json
+ * (SoundCloud-shaped peak samples) so a new release does not need sndcdn.
+ * Needs ffmpeg with libmp3lame.
  */
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -21,6 +23,7 @@ import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { writeWaveformFromAudioFile } from "./generate-waveforms.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const STREAM_BITRATE_KBPS = 128;
@@ -150,8 +153,11 @@ async function main(argv = process.argv.slice(2)) {
             token,
           });
         }
+        const wave = await writeWaveformFromAudioFile(out, t.slug);
         done.push(t.slug);
-        console.log(`[streams] ${t.slug} ${(size / 1e6).toFixed(2)} MB${put ? " uploaded" : ""}`);
+        console.log(
+          `[streams] ${t.slug} ${(size / 1e6).toFixed(2)} MB${put ? " uploaded" : ""} · wave ${wave.bytes} B`,
+        );
       }
     }),
   );

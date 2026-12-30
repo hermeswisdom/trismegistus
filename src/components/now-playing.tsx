@@ -32,6 +32,7 @@ import {
   subscribePlayback,
 } from "@/lib/sc-widget";
 import { hydrateWaveform } from "@/lib/waveform";
+import { TrackWaveform } from "@/components/track-waveform";
 import { cn } from "@/lib/utils";
 
 /**
@@ -149,14 +150,11 @@ export function NowPlaying() {
   const backend = usePlayer((s) => s.backend);
   const scNeeded = usePlayer((s) => s.scNeeded);
   const initEngine = usePlayer((s) => s.initEngine);
-  const elapsed = usePlayer((s) => s.elapsed);
-  const duration = usePlayer((s) => s.duration);
   const toggle = usePlayer((s) => s.toggle);
   const playNext = usePlayer((s) => s.playNext);
   const retryPlay = usePlayer((s) => s.retryPlay);
   const spinTablet = usePlayer((s) => s.spinTablet);
   const queueTitle = usePlayer((s) => s.queueTitle);
-  const seek = usePlayer((s) => s.seek);
   const setTiming = usePlayer((s) => s.setTiming);
   const hydrateHearts = useHearts((s) => s.hydrate);
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -164,7 +162,6 @@ export function NowPlaying() {
   // rewritten per tablet (a reloaded iframe has no gesture, so iOS refused it).
   const initialSrc = useRef(soundcloudPlaylistSrc());
   const current = getTrack(currentId);
-  const ratio = duration > 0 ? Math.min(1, elapsed / duration) : 0;
   const face = playControlFace({ playing, playPending, playError });
   const showPause = playControlShowsPause(face);
   // The iframe overlay is only for a refused SoundCloud start. A refused
@@ -311,20 +308,9 @@ export function NowPlaying() {
       data-player-face={face}
       data-player-backend={backend}
     >
-      <button
-        type="button"
-        onPointerUp={(e) => {
-          const rect = e.currentTarget.getBoundingClientRect();
-          seek((e.clientX - rect.left) / rect.width);
-        }}
-        className="block h-2 w-full touch-manipulation bg-elevated sm:h-1.5"
-        aria-label="Seek"
-      >
-        <span
-          className="block h-full origin-left bg-accent transition-transform duration-150 ease-out"
-          style={{ transform: `scaleX(${ratio})` }}
-        />
-      </button>
+      <div className="mx-auto max-w-6xl px-3 pt-2 sm:px-8">
+        <TrackWaveform slug={current.slug} soundId={current.soundId} variant="dock" />
+      </div>
       {playError ? (
         <p className="mx-auto max-w-6xl px-3 pt-2 text-[0.7rem] tracking-[0.16em] text-accent uppercase sm:px-8">
           {playError}

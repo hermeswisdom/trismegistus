@@ -26,6 +26,7 @@ import { usePlayer } from "@/lib/player-store";
 import { noteUserGesture } from "@/lib/sc-widget";
 import { playControlFace, playControlShowsPause } from "@/lib/playback";
 import { cn } from "@/lib/utils";
+import { TrackWaveform } from "@/components/track-waveform";
 
 /**
  * `focusId`: the track a ?tablet= / ?daily=1 link resolved to on the server.
@@ -71,9 +72,8 @@ export function TrackWall({ focusId }: { focusId?: string } = {}) {
   return (
     <section id="top" className="relative">
       <div className="relative isolate min-h-dvh overflow-x-clip overflow-hidden">
-        {/* Desktop bottom padding (sm:pb-40) clears the player bar even when it
-            grows a "Tap to play" / "Sounding" line (~25px): pb-32 left only
-            16px under Download and 6px under Play at 1280×900. */}
+        {/* Desktop bottom padding (sm:pb-52) clears the player bar's waveform
+            seek plus a "Tap to play" / "Sounding" line. */}
         {current ? (
           <img
             src={current.image}
@@ -83,7 +83,7 @@ export function TrackWall({ focusId }: { focusId?: string } = {}) {
           />
         ) : null}
         <div className="absolute inset-0 bg-linear-to-t from-bg via-bg/55 to-bg/30" />
-        <div className="relative mx-auto flex min-h-dvh max-w-6xl flex-col justify-end px-5 pb-[calc(10.5rem+env(safe-area-inset-bottom))] pt-[calc(6.5rem+env(safe-area-inset-top))] sm:px-8 sm:pb-40">
+        <div className="relative mx-auto flex min-h-dvh max-w-6xl flex-col justify-end px-5 pb-[calc(14rem+env(safe-area-inset-bottom))] pt-[calc(6.5rem+env(safe-area-inset-top))] sm:px-8 sm:pb-52">
           <p className="text-xs font-medium tracking-[0.42em] text-accent uppercase">
             Atman Music · {TRACKS.length} tablets
             {guestCount > 0 ? ` · ${guestCount} featured` : ""}
@@ -112,9 +112,17 @@ export function TrackWall({ focusId }: { focusId?: string } = {}) {
             </>
           ) : null}
           {current ? (
+            <>
             <p className="mt-3 max-w-lg line-clamp-4 whitespace-pre-line text-lead font-light text-fg/85 phone-short:mt-2 phone-short:line-clamp-2">
               {getMeaning(current.id)}
             </p>
+            <TrackWaveform
+              slug={current.slug}
+              soundId={current.soundId}
+              variant="hero"
+              className="mt-4 max-w-lg phone-short:mt-2"
+            />
+            </>
           ) : null}
           {current ? (
             <>
@@ -287,7 +295,7 @@ function TabletTile({
         {active ? (
           <span className="absolute inset-0 ring-2 ring-accent ring-inset" />
         ) : null}
-        <span className="absolute inset-x-0 bottom-0 z-[6] p-2.5 sm:p-4">
+        <span className={cn("absolute inset-x-0 bottom-0 z-[6] p-2.5 sm:p-4", active && "pb-16 sm:pb-[4.5rem]")}>
           <span className="block truncate font-display text-base leading-tight text-fg sm:text-xl">
             {track.title}
           </span>
@@ -308,6 +316,11 @@ function TabletTile({
           </span>
         </span>
       </button>
+      {active ? (
+        <div className="pointer-events-auto absolute inset-x-0 bottom-0 z-10 px-2 pb-2 sm:px-3 sm:pb-3">
+          <TrackWaveform slug={track.slug} soundId={track.soundId} variant="tile" />
+        </div>
+      ) : null}
       {/*
         Outside the tile <button> (Buy is itself a <button> — nesting caused
         React #418). Row 1: Today | icon strip. Row 2: Buy full width under the
