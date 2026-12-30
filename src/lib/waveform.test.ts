@@ -125,7 +125,7 @@ describe("local wall waveforms", () => {
     }
     assert.deepEqual(missing, [], "wall tablets without public/waveforms/<slug>.json");
     assert.deepEqual(bad, [], "waveform JSON missing integer samples");
-    assert.equal(SOUNDCLOUD_TRACKS.length, 131);
+    assert.equal(SOUNDCLOUD_TRACKS.length, 140);
   });
 });
 
