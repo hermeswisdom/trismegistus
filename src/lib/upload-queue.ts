@@ -66,6 +66,15 @@ export function adminAccessKind(
   return isAdminEmail(email, rawAllowlist) ? "admin" : "not_admin";
 }
 
+/**
+ * Whether the header may render an Admin link. Only the `admin` kind —
+ * never signed-out or a signed-in non-allowlisted session. The home
+ * loader passes the boolean into HTML; the email never leaves the server.
+ */
+export function showAdminNav(kind: string): boolean {
+  return kind === "admin";
+}
+
 export function isQueueStatus(v: unknown): v is QueueStatus {
   return typeof v === "string" && (QUEUE_STATUSES as readonly string[]).includes(v);
 }

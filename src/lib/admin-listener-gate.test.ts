@@ -54,4 +54,24 @@ describe("regular signed-in listener is blocked from admin", () => {
     assert.match(server, /if \(!admin\) throw new AdminNotFoundError/);
     assert.match(server, /smlc@me.com/);
   });
+
+  it("keeps the Admin header link out of HTML unless the session is admin", () => {
+    const header = read("../components/site-header.tsx");
+    const home = read("../routes/index.tsx");
+    const navFn = read("./admin-nav.ts");
+    const linksStart = header.indexOf("const LINKS");
+    const linksBlock = header.slice(linksStart, header.indexOf("];", linksStart) + 2);
+    assert.doesNotMatch(linksBlock, /\/admin/);
+    assert.match(header, /showAdmin \? \[\.\.\.LINKS, \{ href: "\/admin", label: "Admin" \}\]/);
+    assert.match(header, /aria-label="Primary"/);
+    assert.match(header, /aria-label="Mobile"/);
+    assert.match(home, /getShowAdminNav/);
+    assert.match(home, /<SiteHeader showAdmin=\{showAdmin\} \/>/);
+    assert.doesNotMatch(home, /smlc@me\.com/);
+    assert.doesNotMatch(header, /smlc@me\.com/);
+    assert.match(navFn, /resolveAdminAccess/);
+    assert.match(navFn, /showAdminNav\(access\.kind\)/);
+    assert.match(navFn, /return \{ showAdmin:/);
+    assert.doesNotMatch(navFn, /access\.user|user\.email/);
+  });
 });
