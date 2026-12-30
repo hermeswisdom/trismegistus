@@ -4,6 +4,15 @@
  * native player is in use and the SoundCloud iframe is not loaded.
  */
 export const WAVEFORM_URLS: Readonly<Record<string, string>> = {
+  "2467174653": "https://wave.sndcdn.com/zfXWLBqIFWJE_m.json",
+  "2467175538": "https://wave.sndcdn.com/LHa7YFn6NLFz_m.json",
+  "2467173369": "https://wave.sndcdn.com/84JJpu2ILRxL_m.json",
+  "2467172682": "https://wave.sndcdn.com/EoqSKhM0lt2f_m.json",
+  "2467172034": "https://wave.sndcdn.com/SxBHLgRLnPk9_m.json",
+  "2467171104": "https://wave.sndcdn.com/Cn2MqykFkeS4_m.json",
+  "2467169163": "https://wave.sndcdn.com/RpYw3Z7PLpMD_m.json",
+  "2467168269": "https://wave.sndcdn.com/h593Hise4Vhf_m.json",
+  "2467167195": "https://wave.sndcdn.com/xUzhNfrby5zV_m.json",
   "2463959535": "https://wave.sndcdn.com/LhGXr3J5wseQ_m.json",
   "2460624711": "https://wave.sndcdn.com/hKF5TQUx0394_m.json",
   "2460625626": "https://wave.sndcdn.com/ju7R68DR2w11_m.json",
