@@ -75,5 +75,41 @@
   "lights-still-on": {
     "bpm": 124,
     "genre": "dance"
+  },
+  "hypnotic-tension": {
+    "bpm": 125,
+    "genre": "dance"
+  },
+  "dubplate-echoes": {
+    "bpm": 125,
+    "genre": "dance"
+  },
+  "dubbing-the-night": {
+    "bpm": 125,
+    "genre": "dance"
+  },
+  "warehouse-reverb": {
+    "bpm": 124,
+    "genre": "dance"
+  },
+  "soft-drifting-banks": {
+    "bpm": 124,
+    "genre": "dance"
+  },
+  "rubber-dreams": {
+    "bpm": 145,
+    "genre": "dance"
+  },
+  "acid-euphoria": {
+    "bpm": 145,
+    "genre": "dance"
+  },
+  "that-song": {
+    "bpm": 124,
+    "genre": "dance"
+  },
+  "nocturnal-propulsion": {
+    "bpm": 124,
+    "genre": "dance"
   }
 }
