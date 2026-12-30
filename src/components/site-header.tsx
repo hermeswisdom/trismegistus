@@ -23,10 +23,11 @@ const LINKS = [
   { href: "#signal", label: "Signal" },
 ];
 
-export function SiteHeader() {
+export function SiteHeader({ showAdmin = false }: { showAdmin?: boolean }) {
   const entered = usePlayer((s) => s.entered);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const links = showAdmin ? [...LINKS, { href: "/admin", label: "Admin" }] : LINKS;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -59,7 +60,7 @@ export function SiteHeader() {
           Atman Music
         </a>
         <nav className="hidden items-center gap-5 lg:flex xl:gap-8" aria-label="Primary">
-          {LINKS.map((link) => (
+          {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
@@ -109,7 +110,7 @@ export function SiteHeader() {
         )}
       >
         <nav className="flex flex-col px-6 py-8 pb-[calc(8rem+env(safe-area-inset-bottom))]" aria-label="Mobile">
-          {LINKS.map((link) => (
+          {links.map((link) => (
             <a
               key={link.href}
               href={link.href}

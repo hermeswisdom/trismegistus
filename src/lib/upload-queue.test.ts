@@ -9,6 +9,7 @@ import {
   adminAccessKind,
   isAdminEmail,
   parseAdminEmails,
+  showAdminNav,
   queueBlobPath,
   titleFromFilename,
   validateCoverFile,
@@ -35,6 +36,12 @@ describe("admin allowlist", () => {
     assert.equal(adminAccessKind(true, "smle@me.com", undefined), "not_admin");
     assert.equal(adminAccessKind(true, null, undefined), "not_admin");
     assert.equal(adminAccessKind(true, "", undefined), "not_admin");
+  });
+  it("shows the Admin nav link only for the admin kind", () => {
+    assert.equal(showAdminNav("admin"), true);
+    assert.equal(showAdminNav("signed_out"), false);
+    assert.equal(showAdminNav("not_admin"), false);
+    assert.equal(showAdminNav(""), false);
   });
   it("uses a set allowlist and rejects everyone else", () => {
     assert.equal(isAdminEmail("a@example.com", "a@example.com, b@example.com"), true);

@@ -30,15 +30,22 @@ import { publicOrigin } from "@/lib/og-card";
 import { homeCanonical, homeDescription, homeJsonLd, jsonLdMeta, tabletJsonLd } from "@/lib/seo";
 import { homeOgCard, shareMetaTags } from "@/lib/share";
 import { parseHomeSearch } from "@/lib/tablet-link";
+import { getShowAdminNav } from "@/lib/admin-nav";
 
 export const Route = createFileRoute("/")({
   loader: async () => {
+    let showAdmin = false;
+    try {
+      ({ showAdmin } = await getShowAdminNav());
+    } catch {
+      /* fail closed: no Admin link in HTML */
+    }
     try {
       const { guests } = await listPublishedGuests();
       registerExtraTracks(guests);
-      return { guests };
+      return { guests, showAdmin };
     } catch {
-      return { guests: [] };
+      return { guests: [], showAdmin };
     }
   },
   validateSearch: parseHomeSearch,
@@ -85,7 +92,7 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   const search = Route.useSearch();
-  const { guests } = Route.useLoaderData();
+  const { guests, showAdmin } = Route.useLoaderData();
   // Server-rendered focus: a ?tablet= / ?daily=1 link renders that track's
   // name and meaning in the first HTML, before LastTabletSync runs.
   const focus = focusedTrackFromSearch(search);
@@ -99,7 +106,7 @@ function Home() {
       <ListenerSync />
       <MarksBoardSync />
       <EnterGate />
-      <SiteHeader />
+      <SiteHeader showAdmin={showAdmin} />
       <main id="wall-main" tabIndex={-1} className="outline-none">
         <TrackWall focusId={focusId} />
         <SongWheel />
