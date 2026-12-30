@@ -138,5 +138,6 @@ export function randomTrack(except?: string) {
 }
 
 export function embedSrc(soundId: string, autoplay: boolean) {
+  if (!soundId?.trim()) return "";
   return soundcloudPlayerSrc(soundId, autoplay);
 }

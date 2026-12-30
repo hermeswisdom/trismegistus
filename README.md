@@ -116,6 +116,16 @@ The script puts the file at `masters/<slug>.mp3` (`access: 'private'`, no random
 
 The Sleepers Waking master is live in Blob (`masters/the-sleepers-waking.mp3`). Local `masters/` (gitignored) or `fixtures/masters/` are only used when Blob is unset.
 
+### Local waveforms (every new track)
+
+The wall player draws a SoundCloud-style waveform from `public/waveforms/<slug>.json` (1800 integer peaks). SoundCloud's `wave.sndcdn.com` URL is only a fallback if that file is missing. After a stream is on Blob:
+
+```bash
+npm run waveforms:generate -- --only <slug>
+```
+
+`scripts/transcode-streams.mjs` writes the same file when it encodes a stream. Commit the JSON with the release.
+
 ### Analyse the track for Auto Mix (every new track)
 
 Every release that adds a stream (`streams/<slug>.mp3`) must also add its row to

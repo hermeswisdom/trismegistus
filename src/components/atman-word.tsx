@@ -3,7 +3,7 @@ import { usePlayer } from "@/lib/player-store";
 import { atmanGlow } from "@/lib/atman-glow";
 import { getTrack } from "@/lib/rooms";
 import { getLiveWidget, waveformUrlFor } from "@/lib/sc-widget";
-import { hydrateWaveform, loadWaveform, sampleWave, useWaveform, waveBars } from "@/lib/waveform";
+import { hydrateWaveform, loadTrackWaveform, sampleWave, useWaveform, waveBars } from "@/lib/waveform";
 import { cn } from "@/lib/utils";
 
 const BAR_COUNT = 36;
@@ -20,8 +20,9 @@ export function AtmanWord({
   const elapsed = usePlayer((s) => s.elapsed);
   const duration = usePlayer((s) => s.duration);
   const currentId = usePlayer((s) => s.currentId);
-  const soundId = getTrack(currentId)?.soundId;
-  const wave = useWaveform(soundId);
+  const track = getTrack(currentId);
+  const soundId = track?.soundId;
+  const wave = useWaveform(track?.slug, soundId);
   const coreRef = useRef<HTMLSpanElement>(null);
   const live = {
     playing,
@@ -36,15 +37,13 @@ export function AtmanWord({
   const liveLook = playing || playPending;
 
   useEffect(() => {
-    // Native playback leaves the widget cued elsewhere: use the playlist's url.
-    const url = waveformUrlFor(soundId);
-    if (soundId && url) {
-      void loadWaveform(soundId, url);
+    if (track?.slug || soundId) {
+      void loadTrackWaveform(track ?? { soundId }, waveformUrlFor(soundId));
       return;
     }
     const widget = getLiveWidget();
     if (widget) hydrateWaveform(widget);
-  }, [soundId, playing, playPending]);
+  }, [track, soundId, playing, playPending]);
 
   useEffect(() => {
     const el = coreRef.current;

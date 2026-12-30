@@ -27,33 +27,83 @@ function pack(samples: number[]) {
   return out;
 }
 
+function remember(packed: Float32Array, ...ids: Array<string | undefined>) {
+  for (const id of ids) {
+    if (id) cache.set(id, packed);
+  }
+  notify();
+}
+
+async function fetchSamples(waveformUrl: string): Promise<number[] | null> {
+  try {
+    const res = await fetch(jsonUrl(waveformUrl), { mode: "cors" });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { samples?: number[] };
+    return data.samples?.length ? data.samples : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Same-origin peak file written by scripts/generate-waveforms.mjs. */
+export function localWaveformUrl(slug: string) {
+  return `/waveforms/${slug}.json`;
+}
+
 export async function loadWaveform(id: string, waveformUrl: string) {
   if (cache.has(id)) return cache.get(id) ?? null;
   if (failed.has(id)) return null;
   const pending = inflight.get(id);
   if (pending) return pending;
-  const work = fetch(jsonUrl(waveformUrl), { mode: "cors" })
-    .then(async (res) => {
-      if (!res.ok) {
+  const work = fetchSamples(waveformUrl)
+    .then((samples) => {
+      if (!samples) {
         failed.add(id);
         return null;
       }
-      const data = (await res.json()) as { samples?: number[] };
-      if (!data.samples?.length) {
-        failed.add(id);
-        return null;
-      }
-      const packed = pack(data.samples);
-      cache.set(id, packed);
-      notify();
+      const packed = pack(samples);
+      remember(packed, id);
       return packed;
-    })
-    .catch(() => {
-      failed.add(id);
-      return null;
     })
     .finally(() => inflight.delete(id));
   inflight.set(id, work);
+  return work;
+}
+
+/**
+ * Local JSON first (`/waveforms/<slug>.json`). SoundCloud's wave.sndcdn.com
+ * URL is only fetched when that file is missing.
+ */
+export async function loadTrackWaveform(
+  track: { slug?: string; soundId?: string },
+  fallbackUrl?: string | null,
+) {
+  const slug = track.slug?.trim() || "";
+  const soundId = track.soundId?.trim() || "";
+  const primary = slug || soundId;
+  if (!primary) return null;
+  if (cache.has(primary)) return cache.get(primary) ?? null;
+  if (soundId && cache.has(soundId)) return cache.get(soundId) ?? null;
+  if (failed.has(primary)) return null;
+  const pending = inflight.get(primary);
+  if (pending) return pending;
+
+  const work = (async () => {
+    const urls: string[] = [];
+    if (slug) urls.push(localWaveformUrl(slug));
+    if (fallbackUrl) urls.push(fallbackUrl);
+    for (const url of urls) {
+      const samples = await fetchSamples(url);
+      if (!samples) continue;
+      const packed = pack(samples);
+      remember(packed, slug || undefined, soundId || undefined);
+      return packed;
+    }
+    failed.add(primary);
+    return null;
+  })().finally(() => inflight.delete(primary));
+
+  inflight.set(primary, work);
   return work;
 }
 
@@ -102,7 +152,37 @@ export function waveBars(
   return bars;
 }
 
-export function useWaveform(soundId?: string) {
+/** Peak-downsample packed 0–1 samples to the number of bars the canvas draws. */
+export function barsForWidth(samples: ArrayLike<number>, barCount: number) {
+  const out = new Float32Array(Math.max(0, barCount));
+  const n = samples.length;
+  if (n === 0 || barCount <= 0) return out;
+  for (let i = 0; i < barCount; i++) {
+    const start = Math.floor((i * n) / barCount);
+    const end = Math.max(start + 1, Math.floor(((i + 1) * n) / barCount));
+    let peak = 0;
+    for (let j = start; j < end; j++) {
+      const v = samples[j] ?? 0;
+      if (v > peak) peak = v;
+    }
+    out[i] = peak;
+  }
+  return out;
+}
+
+export function formatClock(seconds: number) {
+  const s = Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds) : 0;
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${m}:${r.toString().padStart(2, "0")}`;
+}
+
+export function seekRatioFromClientX(clientX: number, rect: { left: number; width: number }) {
+  if (!(rect.width > 0)) return 0;
+  return Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+}
+
+export function useWaveform(id?: string, alt?: string) {
   const [, setTick] = useState(0);
   useEffect(() => {
     const bump = () => setTick((n) => n + 1);
@@ -111,8 +191,9 @@ export function useWaveform(soundId?: string) {
       listeners.delete(bump);
     };
   }, []);
-  if (!soundId) return null;
-  return cache.get(soundId) ?? null;
+  if (id && cache.has(id)) return cache.get(id) ?? null;
+  if (alt && cache.has(alt)) return cache.get(alt) ?? null;
+  return null;
 }
 
 export function resetWaveformForTests() {
