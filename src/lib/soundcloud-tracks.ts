@@ -1,5 +1,15 @@
 export const SOUNDCLOUD_TRACKS = [
   {
+    id: "socialisms-shadow",
+    title: "Socialism's Shadow",
+    soundId: "2468658633",
+    slug: "socialisms-shadow",
+    image: "/images/tracks/socialisms-shadow.jpg",
+    permalink: "https://soundcloud.com/esoteric_vibrations/socialisms-shadow",
+    recorded: "January 2027",
+    downloadKey: "masters/socialisms-shadow.mp3",
+  },
+  {
     id: "hypnotic-tension",
     title: "Hypnotic Tension",
     soundId: "2467174653",
