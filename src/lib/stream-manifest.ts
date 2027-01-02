@@ -101,6 +101,7 @@ export const STREAM_SLUGS: readonly string[] = [
   "shamanic-in-the-woods",
   "shamanic-me-up",
   "shamanica",
+  "socialisms-shadow",
   "soft-drifting-banks",
   "solitudes-silent-flame",
   "spy-pigeons",

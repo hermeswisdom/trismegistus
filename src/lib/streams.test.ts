@@ -241,7 +241,7 @@ describe("wheelWinnerFilter: every tablet can win a normal spin", () => {
     const { won } = await reachableWinners({ current: "the-sleepers-waking", landing: true, nativeInUse: true });
     for (const id of NO_STREAM) assert.equal(won.has(id), false, id);
     assert.equal(won.size, SOUNDCLOUD_TRACKS.length - 1 - NO_STREAM.length);
-    assert.equal(SOUNDCLOUD_TRACKS.length, 140);
+    assert.equal(SOUNDCLOUD_TRACKS.length, 141);
   });
 
   it("wiring: spinTablet filters only for markEntered / landing; only the automatic spins pass them", async () => {
@@ -373,6 +373,16 @@ describe("a tablet SoundCloud has not published yet (no sound id)", () => {
     const t = SOUNDCLOUD_TRACKS.find((x) => x.id === "nocturnal-propulsion")!;
     assert.equal(t.soundId, "2467167195");
     assert.equal(t.permalink, "https://soundcloud.com/esoteric_vibrations/nocturnal-propulsion");
+    assert.equal(canUseSoundCloud(t), true);
+    assert.equal(hasStream(t.slug), true);
+    assert.equal(streamFailureAction(t), "sc");
+    assert.equal(pickBackend({ slug: t.slug, allowNative: true, failed: new Set([t.slug]), soundCloud: canUseSoundCloud(t) }), "sc");
+    assert.equal(pickBackend({ slug: t.slug, allowNative: true, soundCloud: canUseSoundCloud(t) }), "native");
+  });
+  it("Socialism's Shadow now has its SoundCloud sound, so a failed stream falls back to SoundCloud", () => {
+    const t = SOUNDCLOUD_TRACKS.find((x) => x.id === "socialisms-shadow")!;
+    assert.equal(t.soundId, "2468658633");
+    assert.equal(t.permalink, "https://soundcloud.com/esoteric_vibrations/socialisms-shadow");
     assert.equal(canUseSoundCloud(t), true);
     assert.equal(hasStream(t.slug), true);
     assert.equal(streamFailureAction(t), "sc");
